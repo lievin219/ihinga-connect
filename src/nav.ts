@@ -11,7 +11,9 @@ export interface NavItem {
 }
 
 // Each feature adds its pages here.
-export const navItems: NavItem[] = [];
+export const navItems: NavItem[] = [
+  { to: "/notifications", labelKey: "notifications.title", roles: ["farmer", "customer", "driver", "input_seller", "agronomist", "government_agent", "government", "admin"] },
+];
 
 export function visibleItems(role: Role | null) {
   return navItems.filter((item) => {

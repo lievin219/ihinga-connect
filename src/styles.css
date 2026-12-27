@@ -207,3 +207,5 @@ input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible
 .choice input { width: 22px; min-height: 22px; margin-top: 0.2rem; flex-shrink: 0; }
 .choice-active { border-color: var(--green-700); background: var(--green-100); }
 .field-legend { margin-bottom: 0.25rem; }
+
+.notification.unread { border-left: 4px solid var(--green-700); }
