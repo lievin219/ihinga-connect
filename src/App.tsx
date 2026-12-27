@@ -28,6 +28,7 @@ import {
   ReportsQueuePage,
   VerifyPage,
 } from "./features/verify/VerifyPages";
+import { ArticlePage, ArticlesPage, AskPage, ManageAdvicePage, PlantingsPage, QuestionPage, QuestionsPage } from "./features/advice";
 import { NotificationsPage } from "./features/notifications/NotificationsPage";
 
 function NotFound() {
@@ -75,6 +76,13 @@ export function App() {
         <Route path="/verify/reports/mine" element={<RequireAuth><MyReportsPage /></RequireAuth>} />
         <Route path="/verify/reports" element={<RequireAuth roles={["admin", "government", "government_agent"]}><ReportsQueuePage /></RequireAuth>} />
         <Route path="/verify/manage" element={<RequireAuth roles={["admin", "government"]}><ManageVerificationPage /></RequireAuth>} />
+        <Route path="/advice" element={<ArticlesPage />} />
+        <Route path="/advice/articles/:articleId" element={<ArticlePage />} />
+        <Route path="/advice/ask" element={<RequireAuth roles={["farmer"]}><AskPage /></RequireAuth>} />
+        <Route path="/advice/questions" element={<RequireAuth><QuestionsPage /></RequireAuth>} />
+        <Route path="/advice/questions/:questionId" element={<RequireAuth><QuestionPage /></RequireAuth>} />
+        <Route path="/advice/plantings" element={<RequireAuth roles={["farmer"]}><PlantingsPage /></RequireAuth>} />
+        <Route path="/advice/manage" element={<RequireAuth roles={["agronomist", "admin"]}><ManageAdvicePage /></RequireAuth>} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Layout>
