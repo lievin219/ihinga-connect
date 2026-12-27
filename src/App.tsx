@@ -19,6 +19,7 @@ import { PricesPage, RequestsPage } from "./features/market/PricesAndRequests";
 import { OrderDetailPage, OrdersPage } from "./features/orders";
 import { PaymentsPage } from "./features/payments/PaymentsPage";
 import { DriverProfilePage, JobDetailPage, JobsPage } from "./features/transport";
+import { DisputeDetailPage, MyDisputesPage, TrustRecordPage } from "./features/trust";
 import { NotificationsPage } from "./features/notifications/NotificationsPage";
 
 function NotFound() {
@@ -52,6 +53,9 @@ export function App() {
         <Route path="/transport/jobs" element={<RequireAuth roles={["driver"]}><JobsPage /></RequireAuth>} />
         <Route path="/transport/jobs/:jobId" element={<RequireAuth><JobDetailPage /></RequireAuth>} />
         <Route path="/transport/profile" element={<RequireAuth roles={["driver"]}><DriverProfilePage /></RequireAuth>} />
+        <Route path="/disputes" element={<RequireAuth><MyDisputesPage /></RequireAuth>} />
+        <Route path="/disputes/:disputeId" element={<RequireAuth><DisputeDetailPage /></RequireAuth>} />
+        <Route path="/people/:userId" element={<RequireAuth><TrustRecordPage /></RequireAuth>} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Layout>
