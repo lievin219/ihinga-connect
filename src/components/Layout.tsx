@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { useI18n } from "../i18n";
-import { visibleItems } from "../nav";
+import { isPrimary, visibleItems } from "../nav";
 import { headerExtras } from "./headerExtras";
 
 function useOnline() {
@@ -26,7 +26,7 @@ export function Layout({ children }: { children: ReactNode }) {
   const location = useLocation();
   const online = useOnline();
   const items = visibleItems(user?.role ?? null);
-  const primary = items.filter((item) => item.primary).slice(0, 4);
+  const primary = items.filter((item) => isPrimary(item, user?.role ?? null)).slice(0, 4);
 
   useEffect(() => setMenuOpen(false), [location.pathname]);
 
