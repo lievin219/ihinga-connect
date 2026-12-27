@@ -2,28 +2,8 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vitest";
 import { App } from "../src/App";
+import { districts, listing } from "./fixtures";
 import { mockApi, renderWithProviders, signIn } from "./helpers";
-
-const districts = { items: [{ name: "Musanze", province: "Northern" }, { name: "Huye", province: "Southern" }] };
-
-export const listing = {
-  id: "11111111-1111-4111-8111-111111111111",
-  cropName: "Irish potatoes",
-  quantityAvailable: "400.000",
-  unit: "kg",
-  unitWeightKg: "1.000",
-  pricePerUnitRwf: "250.00",
-  qualityGrade: "A",
-  availableFrom: "2026-01-01",
-  isAvailable: true,
-  isPerishable: false,
-  description: "Fresh from Kinigi.",
-  cooperativeId: null,
-  location: { district: "Musanze", province: "Northern", sector: "Kinigi" },
-  farmer: { id: "farmer-1", fullName: "Jean Habimana", district: "Musanze" },
-  createdAt: "2026-01-01T00:00:00Z",
-  updatedAt: "2026-01-01T00:00:00Z",
-};
 
 describe("market", () => {
   test("anyone can browse and filter harvests", async () => {
