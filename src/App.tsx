@@ -29,6 +29,8 @@ import {
   VerifyPage,
 } from "./features/verify/VerifyPages";
 import { ArticlePage, ArticlesPage, AskPage, ManageAdvicePage, PlantingsPage, QuestionPage, QuestionsPage } from "./features/advice";
+import { CooperativePage, CooperativesPage } from "./features/cooperatives/CooperativePages";
+import "./features/messages";
 import { NotificationsPage } from "./features/notifications/NotificationsPage";
 
 function NotFound() {
@@ -83,6 +85,8 @@ export function App() {
         <Route path="/advice/questions/:questionId" element={<RequireAuth><QuestionPage /></RequireAuth>} />
         <Route path="/advice/plantings" element={<RequireAuth roles={["farmer"]}><PlantingsPage /></RequireAuth>} />
         <Route path="/advice/manage" element={<RequireAuth roles={["agronomist", "admin"]}><ManageAdvicePage /></RequireAuth>} />
+        <Route path="/cooperatives" element={<RequireAuth><CooperativesPage /></RequireAuth>} />
+        <Route path="/cooperatives/:cooperativeId" element={<RequireAuth><CooperativePage /></RequireAuth>} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Layout>

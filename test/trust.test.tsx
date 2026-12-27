@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test } from "vitest";
 import { App } from "../src/App";
@@ -43,7 +43,8 @@ describe("trust and safety", () => {
     await userEvent.selectOptions(screen.getByLabelText("What went wrong"), "missing_quantity");
     await userEvent.type(screen.getByLabelText("Describe the problem"), "Only 80 kg arrived instead of 100 kg.");
     await userEvent.selectOptions(screen.getByLabelText("Who is responsible (optional)"), "farmer-1");
-    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    const reportCard = screen.getByRole("heading", { name: "Report a problem" }).closest(".card") as HTMLElement;
+    await userEvent.click(within(reportCard).getByRole("button", { name: "Send" }));
     expect(await screen.findByText(/An administrator will review the problem/)).toBeInTheDocument();
     expect(calls.find((c) => c.method === "POST")!.body).toEqual({
       category: "missing_quantity", description: "Only 80 kg arrived instead of 100 kg.", againstUserId: "farmer-1",

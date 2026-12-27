@@ -37,6 +37,7 @@ export const navItems: NavItem[] = [
   { to: "/advice/plantings", labelKey: "advice.plantings", descriptionKey: "advice.plantingsDescription", roles: ["farmer"] },
   { to: "/advice/questions", labelKey: "advice.queue", descriptionKey: "advice.queueDescription", roles: ["agronomist", "government_agent", "admin"], primary: true },
   { to: "/advice/manage", labelKey: "advice.manageTitle", descriptionKey: "advice.manageDescription", roles: ["agronomist", "admin"], primary: ["agronomist"] },
+  { to: "/cooperatives", labelKey: "coop.title", descriptionKey: "coop.description", roles: ["farmer", "admin"] },
   { to: "/market/prices", labelKey: "market.pricesTitle", descriptionKey: "market.pricesDescription" },
   { to: "/market/requests", labelKey: "market.requestsTitle", descriptionKey: "market.requestsDescription", roles: ["farmer", "customer", "admin"] },
   { to: "/payments", labelKey: "payments.title", descriptionKey: "payments.description", roles: ["farmer", "customer", "driver"] },

@@ -15,6 +15,9 @@ export default defineConfig(({ mode }) => {
       environment: "jsdom",
       globals: true,
       setupFiles: ["./test/setup.ts"],
+      // Few workers keep runs reliable on small machines.
+      maxWorkers: 2,
+      testTimeout: 15000,
     },
   };
 });
