@@ -18,6 +18,7 @@ export const SIGNED_IN: Role[] = [
 export const navItems: NavItem[] = [
   { to: "/market/mine", labelKey: "market.mineTitle", descriptionKey: "market.mineDescription", roles: ["farmer"], primary: true },
   { to: "/market", labelKey: "market.title", descriptionKey: "market.description", primary: true },
+  { to: "/orders", labelKey: "orders.title", descriptionKey: "orders.description", roles: ["customer", "farmer"], primary: true },
   { to: "/market/prices", labelKey: "market.pricesTitle", descriptionKey: "market.pricesDescription" },
   { to: "/market/requests", labelKey: "market.requestsTitle", descriptionKey: "market.requestsDescription", roles: ["farmer", "customer", "admin"] },
   { to: "/notifications", labelKey: "notifications.title", roles: SIGNED_IN },
