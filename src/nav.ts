@@ -11,8 +11,16 @@ export interface NavItem {
 }
 
 // Each feature adds its pages here.
+export const SIGNED_IN: Role[] = [
+  "farmer", "customer", "driver", "input_seller", "agronomist", "government_agent", "government", "admin",
+];
+
 export const navItems: NavItem[] = [
-  { to: "/notifications", labelKey: "notifications.title", roles: ["farmer", "customer", "driver", "input_seller", "agronomist", "government_agent", "government", "admin"] },
+  { to: "/market/mine", labelKey: "market.mineTitle", descriptionKey: "market.mineDescription", roles: ["farmer"], primary: true },
+  { to: "/market", labelKey: "market.title", descriptionKey: "market.description", primary: true },
+  { to: "/market/prices", labelKey: "market.pricesTitle", descriptionKey: "market.pricesDescription" },
+  { to: "/market/requests", labelKey: "market.requestsTitle", descriptionKey: "market.requestsDescription", roles: ["farmer", "customer", "admin"] },
+  { to: "/notifications", labelKey: "notifications.title", roles: SIGNED_IN },
 ];
 
 export function visibleItems(role: Role | null) {

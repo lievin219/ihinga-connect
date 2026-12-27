@@ -13,6 +13,9 @@ import {
   ResetPasswordPage,
   VerifyEmailPage,
 } from "./features/auth/pages";
+import { ListingDetailPage, ListingsPage } from "./features/market/ListingPages";
+import { EditListingPage, MyListingsPage, NewListingPage } from "./features/market/MyListings";
+import { PricesPage, RequestsPage } from "./features/market/PricesAndRequests";
 import { NotificationsPage } from "./features/notifications/NotificationsPage";
 
 function NotFound() {
@@ -33,6 +36,13 @@ export function App() {
         <Route path="/accept-invitation" element={<AcceptInvitationPage />} />
         <Route path="/account" element={<RequireAuth><AccountPage /></RequireAuth>} />
         <Route path="/notifications" element={<RequireAuth><NotificationsPage /></RequireAuth>} />
+        <Route path="/market" element={<ListingsPage />} />
+        <Route path="/market/listings/:listingId" element={<ListingDetailPage />} />
+        <Route path="/market/listings/:listingId/edit" element={<RequireAuth roles={["farmer"]}><EditListingPage /></RequireAuth>} />
+        <Route path="/market/mine" element={<RequireAuth roles={["farmer"]}><MyListingsPage /></RequireAuth>} />
+        <Route path="/market/new" element={<RequireAuth roles={["farmer"]}><NewListingPage /></RequireAuth>} />
+        <Route path="/market/prices" element={<PricesPage />} />
+        <Route path="/market/requests" element={<RequireAuth><RequestsPage /></RequireAuth>} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Layout>
