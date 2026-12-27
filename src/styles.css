@@ -209,3 +209,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible
 .field-legend { margin-bottom: 0.25rem; }
 
 .notification.unread { border-left: 4px solid var(--green-700); }
+
+.stars { display: flex; gap: 0.25rem; }
+.star { background: none; border: 0; font-size: 2rem; line-height: 1; color: var(--border); cursor: pointer; min-width: 44px; min-height: 44px; }
+.star.on { color: #e0a400; }
