@@ -1,0 +1,159 @@
+import { useId, type ButtonHTMLAttributes, type ReactNode } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useI18n } from "../i18n";
+import { errorMessage, type ApiState } from "../hooks/useApi";
+import { ApiError } from "../api/client";
+
+export function Page({ title, back, actions, children }: {
+  title: string;
+  back?: string | true;
+  actions?: ReactNode;
+  children: ReactNode;
+}) {
+  const { t } = useI18n();
+  const navigate = useNavigate();
+  return (
+    <section className="page">
+      <header className="page-header">
+        {back === true && (
+          <button type="button" className="link-button" onClick={() => navigate(-1)}>← {t("action.back")}</button>
+        )}
+        {typeof back === "string" && <Link to={back} className="back-link">← {t("action.back")}</Link>}
+        <div className="page-title-row">
+          <h1>{title}</h1>
+          {actions && <div className="page-actions">{actions}</div>}
+        </div>
+      </header>
+      {children}
+    </section>
+  );
+}
+
+export function Card({ title, children, footer, to }: { title?: ReactNode; children?: ReactNode; footer?: ReactNode; to?: string }) {
+  const body = (
+    <>
+      {title && <h2 className="card-title">{title}</h2>}
+      {children}
+      {footer && <div className="card-footer">{footer}</div>}
+    </>
+  );
+  return to ? <Link to={to} className="card card-link">{body}</Link> : <div className="card">{body}</div>;
+}
+
+export function Button({ variant = "primary", pending, children, ...props }: ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: "primary" | "secondary" | "danger" | "ghost";
+  pending?: boolean;
+}) {
+  const { t } = useI18n();
+  return (
+    <button type="button" {...props} className={`button button-${variant} ${props.className ?? ""}`} disabled={props.disabled || pending}>
+      {pending ? t("state.saving") : children}
+    </button>
+  );
+}
+
+export function Field({ label, hint, error, children }: {
+  label: string;
+  hint?: string;
+  error?: string | null;
+  children: (id: string) => ReactNode;
+}) {
+  const id = useId();
+  return (
+    <div className="field">
+      <label htmlFor={id}>{label}</label>
+      {children(id)}
+      {hint && <small className="hint">{hint}</small>}
+      {error && <small className="field-error">{error}</small>}
+    </div>
+  );
+}
+
+export function Alert({ kind = "info", children }: { kind?: "info" | "success" | "error" | "warning"; children: ReactNode }) {
+  return <div className={`alert alert-${kind}`} role={kind === "error" ? "alert" : "status"}>{children}</div>;
+}
+
+export function Loading() {
+  const { t } = useI18n();
+  return <p className="muted loading" aria-live="polite">{t("state.loading")}</p>;
+}
+
+export function Empty({ children }: { children?: ReactNode }) {
+  const { t } = useI18n();
+  return <p className="empty">{children ?? t("state.empty")}</p>;
+}
+
+export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
+  const { t } = useI18n();
+  if (error instanceof ApiError && error.status === 404) {
+    return <Alert kind="warning">{t("state.notFound")}</Alert>;
+  }
+  return (
+    <Alert kind="error">
+      {errorMessage(error, t)}{" "}
+      {onRetry && <button type="button" className="link-button" onClick={onRetry}>{t("action.retry")}</button>}
+    </Alert>
+  );
+}
+
+/** Shows loading, error and offline states around data from useApi. */
+export function DataView<T>({ state, children }: { state: ApiState<T>; children: (data: T) => ReactNode }) {
+  const { t } = useI18n();
+  if (state.data === undefined) {
+    if (state.loading) return <Loading />;
+    if (state.error) return <ErrorState error={state.error} onRetry={state.reload} />;
+    return null;
+  }
+  return (
+    <>
+      {state.stale && <Alert kind="warning">{t("state.offline")}</Alert>}
+      {children(state.data)}
+    </>
+  );
+}
+
+export function StatusBadge({ status, labelPrefix }: { status: string; labelPrefix?: string }) {
+  const { t } = useI18n();
+  const key = labelPrefix ? `${labelPrefix}.${status}` : `status.${status}`;
+  const label = t(key);
+  return <span className={`badge badge-${status}`}>{label === key ? status.replace(/_/g, " ") : label}</span>;
+}
+
+export function KeyValue({ items }: { items: Array<[string, ReactNode] | false | null | undefined> }) {
+  return (
+    <dl className="key-value">
+      {items.filter(Boolean).map((item) => {
+        const [label, value] = item as [string, ReactNode];
+        return (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        );
+      })}
+    </dl>
+  );
+}
+
+export function Tabs<T extends string>({ value, options, onChange }: {
+  value: T;
+  options: Array<{ value: T; label: string }>;
+  onChange: (value: T) => void;
+}) {
+  return (
+    <div className="tabs" role="tablist">
+      {options.map((option) => (
+        <button
+          key={option.value}
+          type="button"
+          role="tab"
+          aria-selected={value === option.value}
+          className={value === option.value ? "tab active" : "tab"}
+          onClick={() => onChange(option.value)}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  );
+}

@@ -1,1 +1,50 @@
 # ihinga-connect
+
+Web app for Ihinga, for farmers, buyers, drivers, input sellers, agronomists, government staff and administrators. It talks to the [Ihinga backend](https://github.com/lievin219/Ihinga-connect-Backend) API.
+
+Built with React, TypeScript and Vite. It is designed for low-cost Android phones first:
+
+- large touch targets
+- a bottom navigation bar
+- Kinyarwanda by default, with English available
+- the app shell and recently viewed data stay available offline
+
+## Requirements
+
+- Node.js 20 or newer and npm
+- The Ihinga backend running locally (by default on `http://localhost:3000`)
+
+## Local setup
+
+1. Install dependencies with `npm install`.
+2. Copy `.env.example` to `.env` if you need to change the defaults.
+3. Start the backend, then run `npm run dev` and open `http://localhost:5173`.
+
+During development the Vite server proxies `/api` to the backend, so no CORS setup is needed. For a deployed build, either serve the app from the same origin as the API, or set `VITE_API_URL` to the API's base URL and add the app's origin to the backend's `CORS_ORIGINS`.
+
+The backend's `APP_BASE_URL` must point to this app. Email links for verification, password reset and invitations open `/verify-email`, `/reset-password` and `/accept-invitation` here.
+
+## Scripts
+
+- `npm run dev`: development server.
+- `npm run build`: type-check and build into `dist/`.
+- `npm run preview`: serve the built app.
+- `npm test`: run the tests (Vitest and Testing Library; the API is mocked).
+- `npm run typecheck`: type-check only.
+
+## Structure
+
+- `src/api/client.ts`: API calls, session storage and error types.
+- `src/auth`: sign-in state and route guards.
+- `src/i18n`: translations. Each feature registers its own texts with `registerMessages`.
+- `src/hooks/useApi.ts`: data loading. Successful GET responses are saved per account for offline use.
+- `src/components`: layout and shared UI.
+- `src/features/<feature>`: pages for each feature.
+- `src/nav.ts`: menu entries per role.
+- `public/sw.js`: service worker that keeps the app shell available offline (production builds only).
+
+## Notes
+
+- **Sign-in length:** access tokens from the API last 15 minutes and there is no refresh token yet, so users are asked to sign in again when a token expires.
+- **Kinyarwanda:** the texts are first drafts and need review by a Kinyarwanda content specialist.
+- **Basic phones:** farmers without a smartphone use the backend's USSD and SMS channels; this app does not replace them.
