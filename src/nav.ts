@@ -16,11 +16,17 @@ export const SIGNED_IN: Role[] = [
 ];
 
 export const navItems: NavItem[] = [
+  { to: "/inputs", labelKey: "inputs.title", descriptionKey: "inputs.description", primary: true, roles: ["farmer"] },
+  { to: "/inputs/shop", labelKey: "inputs.sellerProfileTitle", descriptionKey: "inputs.sellerProfileDescription", roles: ["input_seller"], primary: true },
+  { to: "/inputs/group-orders", labelKey: "inputs.ordersTitle", descriptionKey: "inputs.sellerOrdersDescription", roles: ["input_seller"], primary: true },
+  { to: "/inputs/group-orders", labelKey: "inputs.ordersTitle", descriptionKey: "inputs.ordersDescription", roles: ["farmer"] },
   { to: "/market/mine", labelKey: "market.mineTitle", descriptionKey: "market.mineDescription", roles: ["farmer"], primary: true },
   { to: "/market", labelKey: "market.title", descriptionKey: "market.description", primary: true },
   { to: "/orders", labelKey: "orders.title", descriptionKey: "orders.description", roles: ["customer", "farmer"], primary: true },
   { to: "/transport/jobs", labelKey: "transport.jobsTitle", descriptionKey: "transport.jobsDescription", roles: ["driver"], primary: true },
   { to: "/transport/profile", labelKey: "transport.profileTitle", descriptionKey: "transport.profileDescription", roles: ["driver"], primary: true },
+  { to: "/inputs", labelKey: "inputs.title", descriptionKey: "inputs.description", roles: "guest" },
+  { to: "/inputs/manage", labelKey: "inputs.manageTitle", descriptionKey: "inputs.manageDescription", roles: ["admin", "government", "government_agent"] },
   { to: "/market/prices", labelKey: "market.pricesTitle", descriptionKey: "market.pricesDescription" },
   { to: "/market/requests", labelKey: "market.requestsTitle", descriptionKey: "market.requestsDescription", roles: ["farmer", "customer", "admin"] },
   { to: "/payments", labelKey: "payments.title", descriptionKey: "payments.description", roles: ["farmer", "customer", "driver"] },
