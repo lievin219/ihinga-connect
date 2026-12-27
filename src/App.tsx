@@ -17,6 +17,7 @@ import { ListingDetailPage, ListingsPage } from "./features/market/ListingPages"
 import { EditListingPage, MyListingsPage, NewListingPage } from "./features/market/MyListings";
 import { PricesPage, RequestsPage } from "./features/market/PricesAndRequests";
 import { OrderDetailPage, OrdersPage } from "./features/orders";
+import { PaymentsPage } from "./features/payments/PaymentsPage";
 import { NotificationsPage } from "./features/notifications/NotificationsPage";
 
 function NotFound() {
@@ -46,6 +47,7 @@ export function App() {
         <Route path="/market/requests" element={<RequireAuth><RequestsPage /></RequireAuth>} />
         <Route path="/orders" element={<RequireAuth roles={["customer", "farmer", "admin"]}><OrdersPage /></RequireAuth>} />
         <Route path="/orders/:orderId" element={<RequireAuth><OrderDetailPage /></RequireAuth>} />
+        <Route path="/payments" element={<RequireAuth><PaymentsPage /></RequireAuth>} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Layout>
