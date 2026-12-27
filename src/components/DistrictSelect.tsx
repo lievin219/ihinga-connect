@@ -10,11 +10,13 @@ export function useDistricts() {
   return useApi<{ items: District[] }>("/api/districts");
 }
 
-export function DistrictSelect({ id, value, onChange, allowAny = false, required = false }: {
+export function DistrictSelect({ id, value, onChange, allowAny = false, anyLabel, required = false }: {
   id?: string;
   value: string;
   onChange: (value: string) => void;
   allowAny?: boolean;
+  /** Label for the empty choice when allowAny is set. */
+  anyLabel?: string;
   required?: boolean;
 }) {
   const { t } = useI18n();
@@ -26,7 +28,7 @@ export function DistrictSelect({ id, value, onChange, allowAny = false, required
 
   return (
     <select id={id} value={value} onChange={(event) => onChange(event.target.value)} required={required}>
-      <option value="">{allowAny ? t("field.anyDistrict") : t("field.chooseDistrict")}</option>
+      <option value="">{allowAny ? anyLabel ?? t("field.anyDistrict") : t("field.chooseDistrict")}</option>
       {[...byProvince.entries()].map(([province, districts]) => (
         <optgroup key={province} label={province}>
           {districts.map((district) => (

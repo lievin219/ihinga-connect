@@ -1,0 +1,17 @@
+import type { Role } from "../../api/client";
+
+export type NotificationData = Record<string, string | undefined> | null;
+
+/** Where a notification leads, based on the ids the API puts in its data. */
+export function notificationLink(data: NotificationData, role: Role): string | null {
+  if (!data) return null;
+  if (data.transportJobId && role === "driver") return `/transport/jobs/${data.transportJobId}`;
+  if (data.disputeId) return `/disputes/${data.disputeId}`;
+  if (data.groupOrderId) return `/orders/${data.groupOrderId}`;
+  if (data.inputGroupOrderId) return `/inputs/group-orders/${data.inputGroupOrderId}`;
+  if (data.questionId) return `/advice/questions/${data.questionId}`;
+  if (data.counterfeitReportId) return role === "farmer" || role === "customer" ? "/verify/reports/mine" : "/verify/reports";
+  if (data.plantingId) return "/advice/plantings";
+  if (data.listingId) return `/market/listings/${data.listingId}`;
+  return null;
+}

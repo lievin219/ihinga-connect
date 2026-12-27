@@ -196,8 +196,27 @@ input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible
   border-radius: 50%; background: var(--green-500);
 }
 
+.timeline-item > span:first-child { display: block; }
+.plain-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
+.success-text { color: var(--green-700); font-weight: 600; }
+.error-text { color: var(--danger); font-weight: 600; }
+
 @media (min-width: 720px) {
   .content { padding-bottom: 2rem; }
   .bottombar { display: none; }
   .key-value { grid-template-columns: 1fr 1fr; column-gap: 2rem; }
 }
+
+/* Radio cards */
+.choice { display: flex; gap: 0.75rem; align-items: flex-start; cursor: pointer; }
+.choice input { width: 22px; min-height: 22px; margin-top: 0.2rem; flex-shrink: 0; }
+.choice-active { border-color: var(--green-700); background: var(--green-100); }
+.field-legend { margin-bottom: 0.25rem; }
+
+.notification.unread { border-left: 4px solid var(--green-700); }
+
+.stars { display: flex; gap: 0.25rem; }
+.star { background: none; border: 0; font-size: 2rem; line-height: 1; color: var(--border); cursor: pointer; min-width: 44px; min-height: 44px; }
+.star.on { color: #e0a400; }
+
+.article-body p { white-space: pre-wrap; }

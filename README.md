@@ -43,6 +43,17 @@ The backend's `APP_BASE_URL` must point to this app. Email links for verificatio
 - `src/nav.ts`: menu entries per role.
 - `public/sw.js`: service worker that keeps the app shell available offline (production builds only).
 
+## Pages by role
+
+- **Everyone:** harvest market (`/market`), market prices, input prices (`/inputs`), product code check (`/verify`), farming advice (`/advice`).
+- **Farmers:** listings, group orders and payouts, input group orders, fields and SMS tips, questions to agronomists, cooperatives, farm record by season (`/farm`).
+- **Buyers:** group orders with mobile money payment, produce requests, ratings and disputes.
+- **Drivers:** driver profile and checks, transport jobs with pickup and delivery codes.
+- **Input sellers:** shop profile, offers, group orders to prepare and hand over.
+- **Agronomists:** question queue, advice articles and SMS tips.
+- **Government staff:** fake product reports, subsidized prices, statistics (`/stats`).
+- **Admins:** dashboard (`/admin`) with work queues and escrow, driver and seller checks, disputes and refunds, users and staff invitations, payments and payout retries, delivery hubs, a log of admin actions, and hiding listings from the listing page.
+
 ## Notes
 
 - **Sign-in length:** access tokens from the API last 15 minutes and there is no refresh token yet, so users are asked to sign in again when a token expires.
