@@ -13,6 +13,7 @@ import {
   ResetPasswordPage,
   VerifyEmailPage,
 } from "./features/auth/pages";
+import { NotificationsPage } from "./features/notifications/NotificationsPage";
 
 function NotFound() {
   const { t } = useI18n();
@@ -31,6 +32,7 @@ export function App() {
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/accept-invitation" element={<AcceptInvitationPage />} />
         <Route path="/account" element={<RequireAuth><AccountPage /></RequireAuth>} />
+        <Route path="/notifications" element={<RequireAuth><NotificationsPage /></RequireAuth>} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Layout>
