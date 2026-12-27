@@ -21,6 +21,13 @@ import { PaymentsPage } from "./features/payments/PaymentsPage";
 import { DriverProfilePage, JobDetailPage, JobsPage } from "./features/transport";
 import { DisputeDetailPage, MyDisputesPage, TrustRecordPage } from "./features/trust";
 import { InputOrderDetailPage, InputOrdersPage, InputsPage, ManageInputsPage, SellerPage, SellerProfilePage } from "./features/inputs";
+import {
+  ManageVerificationPage,
+  MyReportsPage,
+  ReportFakePage,
+  ReportsQueuePage,
+  VerifyPage,
+} from "./features/verify/VerifyPages";
 import { NotificationsPage } from "./features/notifications/NotificationsPage";
 
 function NotFound() {
@@ -63,6 +70,11 @@ export function App() {
         <Route path="/inputs/group-orders/:orderId" element={<RequireAuth><InputOrderDetailPage /></RequireAuth>} />
         <Route path="/inputs/shop" element={<RequireAuth roles={["input_seller"]}><SellerProfilePage /></RequireAuth>} />
         <Route path="/inputs/manage" element={<RequireAuth roles={["admin", "government", "government_agent"]}><ManageInputsPage /></RequireAuth>} />
+        <Route path="/verify" element={<VerifyPage />} />
+        <Route path="/verify/report" element={<RequireAuth><ReportFakePage /></RequireAuth>} />
+        <Route path="/verify/reports/mine" element={<RequireAuth><MyReportsPage /></RequireAuth>} />
+        <Route path="/verify/reports" element={<RequireAuth roles={["admin", "government", "government_agent"]}><ReportsQueuePage /></RequireAuth>} />
+        <Route path="/verify/manage" element={<RequireAuth roles={["admin", "government"]}><ManageVerificationPage /></RequireAuth>} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Layout>
