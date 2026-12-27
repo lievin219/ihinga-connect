@@ -31,6 +31,10 @@ import {
 import { ArticlePage, ArticlesPage, AskPage, ManageAdvicePage, PlantingsPage, QuestionPage, QuestionsPage } from "./features/advice";
 import { CooperativePage, CooperativesPage } from "./features/cooperatives/CooperativePages";
 import { FarmPage } from "./features/farm/FarmPage";
+import {
+  AdminActionsPage, AdminOverviewPage, AdminPaymentsPage, AdminUsersPage, DisputeReviewPage, DriverReviewPage, HubsPage,
+  SellerReviewPage, StatsPage,
+} from "./features/admin";
 import "./features/messages";
 import { NotificationsPage } from "./features/notifications/NotificationsPage";
 
@@ -79,6 +83,15 @@ export function App() {
         <Route path="/verify/reports/mine" element={<RequireAuth><MyReportsPage /></RequireAuth>} />
         <Route path="/verify/reports" element={<RequireAuth roles={["admin", "government", "government_agent"]}><ReportsQueuePage /></RequireAuth>} />
         <Route path="/verify/manage" element={<RequireAuth roles={["admin", "government"]}><ManageVerificationPage /></RequireAuth>} />
+        <Route path="/admin" element={<RequireAuth roles={["admin"]}><AdminOverviewPage /></RequireAuth>} />
+        <Route path="/admin/drivers" element={<RequireAuth roles={["admin"]}><DriverReviewPage /></RequireAuth>} />
+        <Route path="/admin/sellers" element={<RequireAuth roles={["admin"]}><SellerReviewPage /></RequireAuth>} />
+        <Route path="/admin/disputes" element={<RequireAuth roles={["admin"]}><DisputeReviewPage /></RequireAuth>} />
+        <Route path="/admin/users" element={<RequireAuth roles={["admin"]}><AdminUsersPage /></RequireAuth>} />
+        <Route path="/admin/payments" element={<RequireAuth roles={["admin"]}><AdminPaymentsPage /></RequireAuth>} />
+        <Route path="/admin/hubs" element={<RequireAuth roles={["admin"]}><HubsPage /></RequireAuth>} />
+        <Route path="/admin/actions" element={<RequireAuth roles={["admin"]}><AdminActionsPage /></RequireAuth>} />
+        <Route path="/stats" element={<RequireAuth roles={["admin", "government"]}><StatsPage /></RequireAuth>} />
         <Route path="/farm" element={<RequireAuth roles={["farmer"]}><FarmPage /></RequireAuth>} />
         <Route path="/advice" element={<ArticlesPage />} />
         <Route path="/advice/articles/:articleId" element={<ArticlePage />} />
