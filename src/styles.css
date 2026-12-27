@@ -196,6 +196,11 @@ input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible
   border-radius: 50%; background: var(--green-500);
 }
 
+.timeline-item > span:first-child { display: block; }
+.plain-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
+.success-text { color: var(--green-700); font-weight: 600; }
+.error-text { color: var(--danger); font-weight: 600; }
+
 @media (min-width: 720px) {
   .content { padding-bottom: 2rem; }
   .bottombar { display: none; }
