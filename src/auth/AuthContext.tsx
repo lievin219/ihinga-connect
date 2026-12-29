@@ -1,12 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { api, loadSession, onUnauthorized, saveSession, type Role, type Session, type User } from "../api/client";
+import {
+  api, loadSession, onUnauthorized, revokeSession, saveSession, sessionFromResponse,
+  type Role, type Session, type SessionResponse, type User,
+} from "../api/client";
 import { useI18n } from "../i18n";
-
-interface LoginResponse {
-  accessToken: string;
-  expiresIn: number;
-  user: User;
-}
 
 interface AuthValue {
   user: User | null;
@@ -35,21 +32,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => onUnauthorized(null);
   }, [expire]);
 
-  // Access tokens last 15 minutes and cannot be refreshed, so end the session when it lapses.
+  // Follow sign-in and sign-out in other tabs. Token refreshes keep the same user, so only
+  // a change of user (or none) updates the state.
   useEffect(() => {
-    if (!session) return undefined;
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== null && event.key !== "ihinga.session") return;
+      const next = loadSession();
+      setSession((current) => (current?.user.id === next?.user.id ? current : next));
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
+  // A session saved before refresh tokens existed still ends when its access token does.
+  useEffect(() => {
+    if (!session || session.refreshToken) return undefined;
     const timer = window.setTimeout(expire, Math.max(0, session.expiresAt - Date.now()));
     return () => window.clearTimeout(timer);
   }, [session, expire]);
 
   const login = useCallback(async (phone: string, password: string) => {
-    const result = await api<LoginResponse>("/api/auth/login", { method: "POST", body: { phone, password } });
-    const next: Session = {
-      accessToken: result.accessToken,
-      // Leave a margin so a request never leaves with a token about to expire.
-      expiresAt: Date.now() + (result.expiresIn - 30) * 1000,
-      user: result.user,
-    };
+    const result = await api<SessionResponse>("/api/auth/login", { method: "POST", body: { phone, password } });
+    const next = sessionFromResponse(result);
     saveSession(next);
     setSession(next);
     setSessionExpired(false);
@@ -58,6 +62,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [setLanguage]);
 
   const logout = useCallback(() => {
+    void revokeSession(loadSession());
     saveSession(null);
     setSession(null);
     setSessionExpired(false);
@@ -66,7 +71,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const setUser = useCallback((user: User) => {
     setSession((current) => {
       if (!current) return current;
-      const next = { ...current, user };
+      // Keep the newest tokens: a refresh may have replaced them since this state was set.
+      const stored = loadSession();
+      const next = { ...(stored ?? current), user };
       saveSession(next);
       return next;
     });

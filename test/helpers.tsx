@@ -10,6 +10,7 @@ export interface MockCall {
   method: string;
   path: string;
   body: unknown;
+  authorization?: string;
 }
 
 type Handler = (call: MockCall) => { status?: number; body?: unknown } | unknown;
@@ -24,7 +25,8 @@ export function mockApi(routes: Record<string, Handler | object>) {
     const url = new URL(String(input), "http://localhost");
     const method = init?.method ?? "GET";
     const body = init?.body ? JSON.parse(String(init.body)) : undefined;
-    const call = { method, path: url.pathname + url.search, body };
+    const authorization = (init?.headers as Record<string, string> | undefined)?.Authorization;
+    const call = { method, path: url.pathname + url.search, body, authorization };
     calls.push(call);
     const route = routes[`${method} ${url.pathname}`];
     if (route === undefined) {
