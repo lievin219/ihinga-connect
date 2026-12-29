@@ -1,6 +1,6 @@
 import { Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
-import { Alert } from "./components/ui";
+import { Alert, BackLink } from "./components/ui";
 import { useI18n } from "./i18n";
 import { Home } from "./pages/Home";
 import { RequireAuth } from "./auth/RequireAuth";
@@ -44,7 +44,12 @@ import { NotificationsPage } from "./features/notifications/NotificationsPage";
 
 function NotFound() {
   const { t } = useI18n();
-  return <Alert kind="warning">{t("state.notFound")}</Alert>;
+  return (
+    <section className="page">
+      <BackLink />
+      <Alert kind="warning">{t("state.notFound")}</Alert>
+    </section>
+  );
 }
 
 export function App() {
