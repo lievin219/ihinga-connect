@@ -20,7 +20,7 @@ Built with React, TypeScript and Vite. It is designed for low-cost Android phone
 2. Copy `.env.example` to `.env` if you need to change the defaults.
 3. Start the backend, then run `npm run dev` and open `http://localhost:5173`.
 
-During development the Vite server proxies `/api` to the backend, so no CORS setup is needed. For a deployed build, either serve the app from the same origin as the API, or set `VITE_API_URL` to the API's base URL and add the app's origin to the backend's `CORS_ORIGINS`.
+During development the Vite server proxies `/api` and `/uploads` to the backend, so no CORS setup is needed. For a deployed build, either serve the app from the same origin as the API, or set `VITE_API_URL` to the API's base URL and add the app's origin to the backend's `CORS_ORIGINS`.
 
 The backend's `APP_BASE_URL` must point to this app. Email links for verification, password reset and invitations open `/verify-email`, `/reset-password` and `/accept-invitation` here.
 
