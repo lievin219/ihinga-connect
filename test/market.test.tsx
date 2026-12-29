@@ -26,17 +26,6 @@ describe("market", () => {
     expect(screen.getByText("Sign in to contact the farmer or order.")).toBeInTheDocument();
   });
 
-  test("signed-in users can reveal the farmer's phone", async () => {
-    signIn("customer");
-    mockApi({
-      [`GET /api/crops/${listing.id}`]: { listing },
-      [`GET /api/crops/${listing.id}/contact`]: { contact: { fullName: "Jean Habimana", phone: "+250788000111", district: "Musanze" } },
-    });
-    renderWithProviders(<App />, { path: `/market/listings/${listing.id}` });
-    await userEvent.click(await screen.findByRole("button", { name: "Show farmer's phone" }));
-    expect(await screen.findByRole("link", { name: "+250788000111" })).toHaveAttribute("href", "tel:+250788000111");
-  });
-
   test("a farmer posts a harvest; non-kg units ask for the weight", async () => {
     signIn("farmer");
     const calls = mockApi({

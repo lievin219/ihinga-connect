@@ -6,6 +6,7 @@ export type NotificationData = Record<string, string | undefined> | null;
 export function notificationLink(data: NotificationData, role: Role): string | null {
   if (!data) return null;
   if (data.transportJobId && role === "driver") return `/transport/jobs/${data.transportJobId}`;
+  if (data.inquiryId) return `/inbox/${data.inquiryId}`;
   if (data.disputeId) return `/disputes/${data.disputeId}`;
   if (data.groupOrderId) return `/orders/${data.groupOrderId}`;
   if (data.inputGroupOrderId) return `/inputs/group-orders/${data.inputGroupOrderId}`;

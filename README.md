@@ -46,8 +46,8 @@ The backend's `APP_BASE_URL` must point to this app. Email links for verificatio
 ## Pages by role
 
 - **Everyone:** harvest market (`/market`), market prices, input prices (`/inputs`), product code check (`/verify`), farming advice (`/advice`).
-- **Farmers:** listings, group orders and payouts, input group orders, fields and SMS tips, questions to agronomists, cooperatives, farm record by season (`/farm`).
-- **Buyers:** group orders with mobile money payment, produce requests, ratings and disputes.
+- **Farmers:** listings, buyers' questions (`/inbox`), group orders and payouts, input group orders, fields and SMS tips, questions to agronomists, cooperatives, farm record by season (`/farm`).
+- **Buyers:** group orders with mobile money payment, questions to farmers about a listing (`/inbox`), produce requests, ratings and disputes. The farmer's phone number appears only after the buyer has paid for an order with that farmer.
 - **Drivers:** driver profile and checks, transport jobs with pickup and delivery codes.
 - **Input sellers:** shop profile, offers, group orders to prepare and hand over.
 - **Agronomists:** question queue, advice articles and SMS tips.

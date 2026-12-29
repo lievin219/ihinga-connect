@@ -1,10 +1,9 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
-import { api } from "../../api/client";
 import { useAuth } from "../../auth/AuthContext";
 import { DistrictSelect } from "../../components/DistrictSelect";
 import { Alert, Button, Card, DataView, Empty, Field, KeyValue, Page } from "../../components/ui";
-import { useAction, useApi } from "../../hooks/useApi";
+import { useApi } from "../../hooks/useApi";
 import { useI18n } from "../../i18n";
 import { formatDate, formatNumber, formatRwf, todayIso } from "../../lib/format";
 import type { Listing } from "./types";
@@ -97,33 +96,6 @@ export function ListingsPage() {
   );
 }
 
-function FarmerContact({ listingId }: { listingId: string }) {
-  const { t } = useI18n();
-  const [contact, setContact] = useState<{ fullName: string; phone: string; district: string } | null>(null);
-  const action = useAction();
-
-  async function reveal() {
-    const result = await action.run(() => api<{ contact: typeof contact }>(`/api/crops/${listingId}/contact`));
-    if (result) setContact(result.contact);
-  }
-
-  if (contact) {
-    return (
-      <Alert kind="info">
-        <strong>{contact.fullName}</strong> · <a href={`tel:${contact.phone}`}>{contact.phone}</a> · {contact.district}
-        <br />
-        <span className="small">{t("market.contactNote")}</span>
-      </Alert>
-    );
-  }
-  return (
-    <>
-      {action.error && <Alert kind="error">{action.error}</Alert>}
-      <Button variant="secondary" onClick={reveal} pending={action.pending}>{t("market.contact")}</Button>
-    </>
-  );
-}
-
 /** Extra actions on a listing, added by other features (for example ordering). */
 export const listingActions: Array<(props: { listing: Listing }) => ReactNode> = [];
 
@@ -150,7 +122,6 @@ export function ListingDetailPage() {
             {user ? (
               <div className="stack">
                 {listingActions.map((Action, index) => <Action key={index} listing={listing} />)}
-                {user.id !== listing.farmer.id && <FarmerContact listingId={listing.id} />}
               </div>
             ) : (
               <Alert kind="info">

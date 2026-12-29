@@ -45,6 +45,7 @@ export const navItems: NavItem[] = [
   { to: "/market/requests", labelKey: "market.requestsTitle", descriptionKey: "market.requestsDescription", roles: ["farmer", "customer", "admin"] },
   { to: "/payments", labelKey: "payments.title", descriptionKey: "payments.description", roles: ["farmer", "customer", "driver"] },
   { to: "/disputes", labelKey: "trust.disputesTitle", roles: ["farmer", "customer", "driver"] },
+  { to: "/inbox", labelKey: "inbox.title", descriptionKey: "inbox.description", roles: ["farmer", "customer"] },
   { to: "/notifications", labelKey: "notifications.title", roles: SIGNED_IN },
 ];
 
