@@ -12,7 +12,10 @@ export function notificationLink(data: NotificationData, role: Role): string | n
   if (data.inputGroupOrderId) return `/inputs/group-orders/${data.inputGroupOrderId}`;
   if (data.questionId) return `/advice/questions/${data.questionId}`;
   if (data.counterfeitReportId) return role === "farmer" || role === "customer" ? "/verify/reports/mine" : "/verify/reports";
+  if (data.pestAlertId) return "/advice/pests";
+  if (data.pestReportId) return role === "farmer" ? "/advice/pests" : "/advice/pests/queue";
   if (data.plantingId) return "/advice/plantings";
   if (data.listingId) return `/market/listings/${data.listingId}`;
+  if (data.priceAlertId) return "/market/prices";
   return null;
 }

@@ -16,6 +16,7 @@ import {
 import { ListingDetailPage, ListingsPage } from "./features/market/ListingPages";
 import { EditListingPage, MyListingsPage, NewListingPage } from "./features/market/MyListings";
 import { PricesPage, RequestsPage } from "./features/market/PricesAndRequests";
+import { PriceAlertsPage } from "./features/market/PriceAlerts";
 import { OrderDetailPage, OrdersPage } from "./features/orders";
 import { PaymentsPage } from "./features/payments/PaymentsPage";
 import { DriverProfilePage, JobDetailPage, JobsPage } from "./features/transport";
@@ -28,7 +29,9 @@ import {
   ReportsQueuePage,
   VerifyPage,
 } from "./features/verify/VerifyPages";
-import { ArticlePage, ArticlesPage, AskPage, ManageAdvicePage, PlantingsPage, QuestionPage, QuestionsPage } from "./features/advice";
+import {
+  ArticlePage, ArticlesPage, AskPage, ManageAdvicePage, PestAlertsPage, PestQueuePage, PlantingsPage, QuestionPage, QuestionsPage,
+} from "./features/advice";
 import { CooperativePage, CooperativesPage } from "./features/cooperatives/CooperativePages";
 import { FarmPage } from "./features/farm/FarmPage";
 import { ConversationPage, InboxPage } from "./features/inbox";
@@ -95,10 +98,13 @@ export function App() {
         <Route path="/stats" element={<RequireAuth roles={["admin", "government"]}><StatsPage /></RequireAuth>} />
         <Route path="/inbox" element={<RequireAuth roles={["farmer", "customer", "admin"]}><InboxPage /></RequireAuth>} />
         <Route path="/inbox/:inquiryId" element={<RequireAuth><ConversationPage /></RequireAuth>} />
+        <Route path="/market/alerts" element={<RequireAuth><PriceAlertsPage /></RequireAuth>} />
         <Route path="/farm" element={<RequireAuth roles={["farmer"]}><FarmPage /></RequireAuth>} />
         <Route path="/advice" element={<ArticlesPage />} />
         <Route path="/advice/articles/:articleId" element={<ArticlePage />} />
         <Route path="/advice/ask" element={<RequireAuth roles={["farmer"]}><AskPage /></RequireAuth>} />
+        <Route path="/advice/pests" element={<PestAlertsPage />} />
+        <Route path="/advice/pests/queue" element={<RequireAuth roles={["agronomist", "government_agent", "admin"]}><PestQueuePage /></RequireAuth>} />
         <Route path="/advice/questions" element={<RequireAuth><QuestionsPage /></RequireAuth>} />
         <Route path="/advice/questions/:questionId" element={<RequireAuth><QuestionPage /></RequireAuth>} />
         <Route path="/advice/plantings" element={<RequireAuth roles={["farmer"]}><PlantingsPage /></RequireAuth>} />
