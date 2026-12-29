@@ -24,7 +24,10 @@ export function mockApi(routes: Record<string, Handler | object>) {
   const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = new URL(String(input), "http://localhost");
     const method = init?.method ?? "GET";
-    const body = init?.body ? JSON.parse(String(init.body)) : undefined;
+    // Photos are sent as a Blob; record their type and size instead of parsing them.
+    const body = init?.body instanceof Blob
+      ? { blobType: init.body.type, blobSize: init.body.size }
+      : init?.body ? JSON.parse(String(init.body)) : undefined;
     const authorization = (init?.headers as Record<string, string> | undefined)?.Authorization;
     const call = { method, path: url.pathname + url.search, body, authorization };
     calls.push(call);

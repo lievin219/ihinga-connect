@@ -10,6 +10,8 @@ export interface TransportJob {
   driverFeeRwf: string;
   pickup: { district: string; sector: string | null };
   dropoff: { hubId: string; name: string; district: string; sector: string | null; address: string | null };
+  pickupPhotoUrl?: string | null;
+  deliveryPhotoUrl?: string | null;
   timeline: { createdAt: string; assignedAt: string | null; pickedUpAt: string | null; deliveredAt: string | null; cancelledAt: string | null };
   driver?: { id: string; fullName: string; phone: string; vehiclePlate: string; vehicleType: string };
   farmer?: { fullName: string; phone: string };
