@@ -43,7 +43,7 @@ interface TrustRecord {
   ratings: Record<string, { count: number; average: string }>;
   asFarmer: { ordersDelivered: number; ordersCancelledAfterConfirming: number };
   asBuyer: { ordersPaid: number; ordersLeftUnpaid: number };
-  asDriver: { deliveries: number; onTimeDeliveries: number };
+  asDriver: { deliveries: number; onTimeDeliveries: number; missedPickups?: number; lateWithdrawals?: number };
   disputesUpheldAgainst: number;
   recentReviews: Rating[];
 }
@@ -293,6 +293,8 @@ export function TrustRecordPage() {
                 record.asBuyer.ordersLeftUnpaid ? [t("trust.leftUnpaid"), record.asBuyer.ordersLeftUnpaid] : null,
                 record.asDriver.deliveries || record.user.role === "driver" ? [t("trust.deliveries"), record.asDriver.deliveries] : null,
                 record.asDriver.deliveries ? [t("trust.onTime"), record.asDriver.onTimeDeliveries] : null,
+                record.asDriver.missedPickups ? [t("trust.missedPickups"), record.asDriver.missedPickups] : null,
+                record.asDriver.lateWithdrawals ? [t("trust.lateWithdrawals"), record.asDriver.lateWithdrawals] : null,
                 [t("trust.upheld"), record.disputesUpheldAgainst],
               ]} />
             </Card>

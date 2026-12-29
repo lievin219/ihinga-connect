@@ -116,6 +116,7 @@ interface DriverProfile {
   homeDistrict: string;
   verificationStatus: VerificationStatus;
   verificationNote: string | null;
+  noShows90Days?: number;
   createdAt: string;
 }
 
@@ -145,6 +146,10 @@ export function DriverReviewPage() {
             [t("field.district"), driver.homeDistrict],
           ]} />
           {driver.verificationNote && <p className="muted small">{driver.verificationNote}</p>}
+          {!!driver.noShows90Days && (
+            <Alert kind={driver.noShows90Days >= 3 ? "warning" : "info"}>{t("admin.noShows", { count: driver.noShows90Days })}</Alert>
+          )}
+          <Link className="small" to={`/people/${driver.userId}`}>{t("trust.recordTitle")}</Link>
         </>
       )}
     />
