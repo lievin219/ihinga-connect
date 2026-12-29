@@ -5,6 +5,7 @@ import { useAuth } from "../../auth/AuthContext";
 import { DistrictSelect } from "../../components/DistrictSelect";
 import { Alert, Button, Card, DataView, Empty, Field, Page } from "../../components/ui";
 import { useAction, useApi } from "../../hooks/useApi";
+import { PhotoInput } from "../../components/PhotoInput";
 import { useI18n } from "../../i18n";
 import { todayIso } from "../../lib/format";
 import { ListingSummary } from "./ListingPages";
@@ -75,6 +76,7 @@ interface FormState {
   sector: string;
   description: string;
   isPerishable: boolean;
+  photoUrl: string | null;
 }
 
 function toForm(listing: Listing | undefined, district: string): FormState {
@@ -90,6 +92,7 @@ function toForm(listing: Listing | undefined, district: string): FormState {
     sector: listing?.location.sector ?? "",
     description: listing?.description ?? "",
     isPerishable: listing?.isPerishable ?? false,
+    photoUrl: listing?.photoUrl ?? null,
   };
 }
 
@@ -98,6 +101,7 @@ function ListingForm({ listing }: { listing?: Listing }) {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState<FormState>(() => toForm(listing, user!.district));
+  const [uploading, setUploading] = useState(false);
   const action = useAction();
   const isKg = ["kg", "kgs", "kilogram", "kilograms"].includes(form.unit.trim().toLowerCase());
   const set = <K extends keyof FormState>(field: K, value: FormState[K]) => setForm((current) => ({ ...current, [field]: value }));
@@ -119,6 +123,7 @@ function ListingForm({ listing }: { listing?: Listing }) {
       sector: form.sector.trim() || empty,
       description: form.description.trim() || empty,
       isPerishable: form.isPerishable,
+      photoUrl: form.photoUrl ?? empty,
     };
     const result = await action.run(() => api<{ listing: Listing }>(editing ? `/api/crops/${listing!.id}` : "/api/crops", {
       method: editing ? "PATCH" : "POST", body,
@@ -172,7 +177,8 @@ function ListingForm({ listing }: { listing?: Listing }) {
         <span>{t("market.field.perishable")}</span>
       </label>
       {action.error && <Alert kind="error">{action.error}</Alert>}
-      <Button type="submit" pending={action.pending}>{t("action.save")}</Button>
+      <PhotoInput value={form.photoUrl} onChange={(url) => set("photoUrl", url)} onBusyChange={setUploading} />
+      <Button type="submit" pending={action.pending} disabled={uploading}>{t("action.save")}</Button>
     </form>
   );
 }

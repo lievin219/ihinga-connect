@@ -59,3 +59,4 @@ The backend's `APP_BASE_URL` must point to this app. Email links for verificatio
 - **Staying signed in:** access tokens last 15 minutes. The app renews them with the 30-day refresh token before they expire or after a `401`, one renewal at a time, and open tabs share the result. Signing out ends the refresh token on the server. The session is saved in `localStorage`, so it is lost if the browser data is cleared.
 - **Kinyarwanda:** the texts are first drafts and need review by a Kinyarwanda content specialist.
 - **Basic phones:** farmers without a smartphone use the backend's USSD and SMS channels; this app does not replace them.
+- **Photos:** listings, pest reports, fake product reports and pickup or delivery confirmations can include a photo. The phone resizes it to at most 1600 pixels as JPEG before it is sent, to save data, and the API stores it. Photos from `/uploads/` are loaded from the API's address (`VITE_API_URL`).

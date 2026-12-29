@@ -99,6 +99,11 @@ export function saveSession(session: Session | null) {
   }
 }
 
+/** Full address of a photo: uploads are served by the API, other links are used as they are. */
+export function photoSrc(url: string) {
+  return url.startsWith("/uploads/") ? `${BASE_URL}${url}` : url;
+}
+
 let unauthorizedHandler: (() => void) | null = null;
 
 /** Called when the API rejects the stored token (expired or revoked). */
@@ -211,13 +216,15 @@ export async function api<T = unknown>(path: string, options: RequestOptions = {
 
   const send = async (current: Session | null) => {
     const headers: Record<string, string> = { Accept: "application/json" };
-    if (body !== undefined) headers["Content-Type"] = "application/json";
+    // A Blob (a photo) is sent as it is, with its own type; anything else as JSON.
+    const raw = body instanceof Blob;
+    if (body !== undefined) headers["Content-Type"] = raw ? body.type : "application/json";
     if (current) headers.Authorization = `Bearer ${current.accessToken}`;
     try {
       return await fetch(`${BASE_URL}${buildPath(path, query)}`, {
         method,
         headers,
-        body: body === undefined ? undefined : JSON.stringify(body),
+        body: body === undefined ? undefined : raw ? body : JSON.stringify(body),
         signal,
       });
     } catch (error) {

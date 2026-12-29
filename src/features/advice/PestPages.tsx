@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { api } from "../../api/client";
 import { useAuth } from "../../auth/AuthContext";
 import { DistrictSelect } from "../../components/DistrictSelect";
+import { Photo, PhotoInput } from "../../components/PhotoInput";
 import { Alert, Button, Card, DataView, Empty, Field, Page, StatusBadge } from "../../components/ui";
 import { useAction, useApi } from "../../hooks/useApi";
 import { registerMessages, useI18n } from "../../i18n";
@@ -89,6 +90,7 @@ interface PestReport {
   description: string;
   district: string;
   channel: "web" | "sms";
+  photoUrl?: string | null;
   status: "new" | "confirmed" | "dismissed";
   reviewNote: string | null;
   reporter?: { id: string; fullName: string };
@@ -104,16 +106,19 @@ function ReportForm({ onDone }: { onDone: () => void }) {
   const empty = { cropName: "", kind: "pest" as Kind, description: "" };
   const [form, setForm] = useState(empty);
   const [sent, setSent] = useState(false);
+  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false);
   const action = useAction();
 
   async function submit(event: FormEvent) {
     event.preventDefault();
     setSent(false);
     const result = await action.run(() => api("/api/advice/pests", {
-      method: "POST", body: { cropName: form.cropName.trim(), kind: form.kind, description: form.description.trim() },
+      method: "POST", body: { cropName: form.cropName.trim(), kind: form.kind, description: form.description.trim(), photoUrl: photoUrl ?? undefined },
     }));
     if (result) {
       setForm(empty);
+      setPhotoUrl(null);
       setSent(true);
       onDone();
     }
@@ -136,9 +141,10 @@ function ReportForm({ onDone }: { onDone: () => void }) {
         <Field label={t("pests.whatYouSee")} hint={t("pests.whatYouSeeHint")}>
           {(id) => <textarea id={id} rows={3} minLength={5} maxLength={1000} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} required />}
         </Field>
+        <PhotoInput value={photoUrl} onChange={setPhotoUrl} onBusyChange={setUploading} />
         {action.error && <Alert kind="error">{action.error}</Alert>}
         {sent && <Alert kind="success">{t("pests.sent")}</Alert>}
-        <Button type="submit" pending={action.pending}>{t("pests.send")}</Button>
+        <Button type="submit" pending={action.pending} disabled={uploading}>{t("pests.send")}</Button>
       </form>
     </Card>
   );
@@ -154,6 +160,7 @@ function MyReports({ state }: { state: ApiState<{ items: PestReport[] }> }) {
         <Card key={report.id} title={<>{t("pests.warning", { kind: t(`pests.kind.${report.kind}`), crop: report.cropName })} <StatusBadge status={report.status} labelPrefix="pests.status" /></>}>
           <p className="muted small">{formatDate(report.createdAt, language)}</p>
           <p>{report.description}</p>
+          {report.photoUrl && <Photo url={report.photoUrl} />}
           {report.reviewNote && <p className="small">{report.reviewNote}</p>}
         </Card>
       ))}
@@ -261,6 +268,7 @@ export function PestQueuePage() {
                   {t("pests.reportedBy", { name: report.reporter?.fullName ?? "", date: formatDateTime(report.createdAt, language), channel: report.channel.toUpperCase() })}
                 </p>
                 <p>{report.description}</p>
+                {report.photoUrl && <Photo url={report.photoUrl} />}
                 {report.similarReports !== undefined && report.similarReports > 1 && (
                   <Alert kind="warning">{t("pests.similar", { count: report.similarReports, crop: report.cropName, district: report.district })}</Alert>
                 )}

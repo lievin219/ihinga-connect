@@ -10,6 +10,7 @@ export interface Listing {
   isAvailable: boolean;
   isPerishable: boolean;
   description: string | null;
+  photoUrl?: string | null;
   cooperativeId: string | null;
   location: { district: string; province: string | null; sector: string | null };
   farmer: { id: string; fullName: string; district: string };

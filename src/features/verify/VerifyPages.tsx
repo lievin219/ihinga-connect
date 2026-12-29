@@ -5,6 +5,7 @@ import { useAuth } from "../../auth/AuthContext";
 import { DistrictSelect } from "../../components/DistrictSelect";
 import { Alert, Button, Card, DataView, Empty, Field, KeyValue, Page, StatusBadge, Tabs } from "../../components/ui";
 import { useAction, useApi } from "../../hooks/useApi";
+import { Photo, PhotoInput } from "../../components/PhotoInput";
 import { useI18n } from "../../i18n";
 import { formatDate, formatDateTime } from "../../lib/format";
 import { ProductSelect } from "../inputs/BrowseInputs";
@@ -210,10 +211,12 @@ export function ReportFakePage() {
   const { user } = useAuth();
   const [params] = useSearchParams();
   const [form, setForm] = useState({
-    sellerName: "", productCode: params.get("code") ?? "", productName: "", description: "", district: user!.district, photoUrl: "",
+    sellerName: "", productCode: params.get("code") ?? "", productName: "", description: "", district: user!.district,
   });
   const [problem, setProblem] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false);
   const action = useAction();
 
   async function submit(event: FormEvent) {
@@ -229,7 +232,7 @@ export function ReportFakePage() {
         productName: form.productName.trim() || undefined,
         description: form.description.trim(),
         district: form.district,
-        photoUrl: form.photoUrl.trim() || undefined,
+        photoUrl: photoUrl ?? undefined,
       },
     }));
     if (result) setDone(true);
@@ -264,11 +267,9 @@ export function ReportFakePage() {
         <Field label={t("field.district")}>
           {(id) => <DistrictSelect id={id} value={form.district} onChange={(district) => setForm({ ...form, district })} required />}
         </Field>
-        <Field label={t("verify.photoUrl")}>
-          {(id) => <input id={id} type="url" placeholder="https://" value={form.photoUrl} onChange={(e) => setForm({ ...form, photoUrl: e.target.value })} />}
-        </Field>
+        <PhotoInput value={photoUrl} onChange={setPhotoUrl} label={t("verify.photoOptional")} onBusyChange={setUploading} />
         {action.error && <Alert kind="error">{action.error}</Alert>}
-        <Button type="submit" pending={action.pending}>{t("action.submit")}</Button>
+        <Button type="submit" pending={action.pending} disabled={uploading}>{t("action.submit")}</Button>
       </form>
     </Page>
   );
@@ -283,7 +284,7 @@ function ReportCard({ report, children }: { report: CounterfeitReport; children?
       <p className="muted small">
         {report.district} · {formatDateTime(report.createdAt, language)} · {t("verify.reportedBy", { name: report.reporter.fullName })}
       </p>
-      {report.photoUrl && <p className="small"><a href={report.photoUrl} target="_blank" rel="noreferrer noopener">{t("verify.photo")}</a></p>}
+      {report.photoUrl && <Photo url={report.photoUrl} alt={t("verify.photo")} />}
       {report.resolutionNote && <Alert kind="info">{report.resolutionNote}</Alert>}
       {children}
     </Card>

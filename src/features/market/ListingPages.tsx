@@ -4,6 +4,7 @@ import { useAuth } from "../../auth/AuthContext";
 import { DistrictSelect } from "../../components/DistrictSelect";
 import { Alert, Button, Card, DataView, Empty, Field, KeyValue, Page } from "../../components/ui";
 import { useApi } from "../../hooks/useApi";
+import { Photo } from "../../components/PhotoInput";
 import { useI18n } from "../../i18n";
 import { formatDate, formatNumber, formatRwf, todayIso } from "../../lib/format";
 import type { Listing } from "./types";
@@ -111,6 +112,7 @@ export function ListingDetailPage() {
         {({ listing }) => (
           <div className="stack">
             <Card>
+              {listing.photoUrl && <Photo url={listing.photoUrl} alt={listing.cropName} />}
               <ListingSummary listing={listing} />
               {listing.description && <p>{listing.description}</p>}
               <KeyValue items={[
