@@ -181,3 +181,21 @@ describe("driver reliability", () => {
     expect(screen.getByRole("link", { name: "Trust record" })).toHaveAttribute("href", "/people/d1");
   });
 });
+
+describe("delivery hubs", () => {
+  test("admins see closed hubs and reopen them", async () => {
+    signIn("admin");
+    let active = false;
+    const calls = mockApi({
+      "GET /api/districts": { items: [] },
+      "GET /api/hubs": () => ({ items: [{ id: "h1", name: "Huye market", district: "Huye", sector: null, address: null, isActive: active }] }),
+      "PATCH /api/hubs/h1": ({ body }) => { active = (body as { isActive: boolean }).isActive; return { hub: {} }; },
+    });
+    renderWithProviders(<App />, { path: "/admin/hubs" });
+    expect(await screen.findByText("Closed")).toBeInTheDocument();
+    expect(calls.find((c) => c.path.startsWith("/api/hubs"))!.path).toBe("/api/hubs?includeClosed=true");
+    await userEvent.click(screen.getByRole("button", { name: "Reopen hub" }));
+    expect(await screen.findByRole("button", { name: "Close hub" })).toBeInTheDocument();
+    expect(calls.find((c) => c.method === "PATCH")!.body).toEqual({ isActive: true });
+  });
+});
