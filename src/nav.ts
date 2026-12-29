@@ -36,6 +36,8 @@ export const navItems: NavItem[] = [
   { to: "/verify/reports", labelKey: "verify.reportsTitle", descriptionKey: "verify.reportsDescription", roles: ["admin", "government", "government_agent"], primary: true },
   { to: "/verify/manage", labelKey: "verify.manageTitle", descriptionKey: "verify.manageDescription", roles: ["admin", "government"] },
   { to: "/advice/questions", labelKey: "advice.myQuestions", descriptionKey: "advice.questionsDescription", roles: ["farmer"] },
+  { to: "/advice/pests", labelKey: "pests.title", descriptionKey: "pests.description", roles: ["farmer"] },
+  { to: "/advice/pests/queue", labelKey: "pests.queue", descriptionKey: "pests.queueDescription", roles: ["agronomist", "government_agent", "admin"], primary: ["agronomist"] },
   { to: "/advice/plantings", labelKey: "advice.plantings", descriptionKey: "advice.plantingsDescription", roles: ["farmer"] },
   { to: "/advice/questions", labelKey: "advice.queue", descriptionKey: "advice.queueDescription", roles: ["agronomist", "government_agent", "admin"], primary: true },
   { to: "/advice/manage", labelKey: "advice.manageTitle", descriptionKey: "advice.manageDescription", roles: ["agronomist", "admin"], primary: ["agronomist"] },

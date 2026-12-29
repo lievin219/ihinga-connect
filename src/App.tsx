@@ -29,7 +29,9 @@ import {
   ReportsQueuePage,
   VerifyPage,
 } from "./features/verify/VerifyPages";
-import { ArticlePage, ArticlesPage, AskPage, ManageAdvicePage, PlantingsPage, QuestionPage, QuestionsPage } from "./features/advice";
+import {
+  ArticlePage, ArticlesPage, AskPage, ManageAdvicePage, PestAlertsPage, PestQueuePage, PlantingsPage, QuestionPage, QuestionsPage,
+} from "./features/advice";
 import { CooperativePage, CooperativesPage } from "./features/cooperatives/CooperativePages";
 import { FarmPage } from "./features/farm/FarmPage";
 import { ConversationPage, InboxPage } from "./features/inbox";
@@ -101,6 +103,8 @@ export function App() {
         <Route path="/advice" element={<ArticlesPage />} />
         <Route path="/advice/articles/:articleId" element={<ArticlePage />} />
         <Route path="/advice/ask" element={<RequireAuth roles={["farmer"]}><AskPage /></RequireAuth>} />
+        <Route path="/advice/pests" element={<PestAlertsPage />} />
+        <Route path="/advice/pests/queue" element={<RequireAuth roles={["agronomist", "government_agent", "admin"]}><PestQueuePage /></RequireAuth>} />
         <Route path="/advice/questions" element={<RequireAuth><QuestionsPage /></RequireAuth>} />
         <Route path="/advice/questions/:questionId" element={<RequireAuth><QuestionPage /></RequireAuth>} />
         <Route path="/advice/plantings" element={<RequireAuth roles={["farmer"]}><PlantingsPage /></RequireAuth>} />
