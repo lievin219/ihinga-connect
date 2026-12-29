@@ -5,6 +5,7 @@ import { useAuth } from "../../auth/AuthContext";
 import { DistrictSelect } from "../../components/DistrictSelect";
 import { Alert, Button, Card, DataView, Empty, ErrorState, Field, KeyValue, Loading, Page, StatusBadge, Tabs } from "../../components/ui";
 import { useAction, useApi } from "../../hooks/useApi";
+import { Photo, PhotoInput } from "../../components/PhotoInput";
 import { useI18n } from "../../i18n";
 import { formatDate, formatNumber, formatRwf, todayIso } from "../../lib/format";
 import type { GroupOrder } from "../orders/types";
@@ -86,13 +87,14 @@ export function JobsPage() {
 function CodeForm({ job, step, onDone }: { job: TransportJob; step: "pickup" | "deliver"; onDone: (job: TransportJob) => void }) {
   const { t } = useI18n();
   const [code, setCode] = useState("");
-  const [photoUrl, setPhotoUrl] = useState("");
+  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false);
   const action = useAction();
 
   async function submit(event: FormEvent) {
     event.preventDefault();
     const result = await action.run(() => api<{ job: TransportJob }>(`/api/transport/jobs/${job.id}/${step}`, {
-      method: "POST", body: { code: code.trim(), photoUrl: photoUrl.trim() || undefined },
+      method: "POST", body: { code: code.trim(), photoUrl: photoUrl ?? undefined },
     }));
     if (result) onDone(result.job);
   }
@@ -105,11 +107,9 @@ function CodeForm({ job, step, onDone }: { job: TransportJob; step: "pickup" | "
         <Field label={pickup ? t("transport.pickupCodeLabel") : t("transport.deliveryCodeLabel")}>
           {(id) => <input id={id} inputMode="numeric" autoComplete="one-time-code" value={code} onChange={(e) => setCode(e.target.value)} required />}
         </Field>
-        <Field label={t("transport.photoUrl")}>
-          {(id) => <input id={id} type="url" placeholder="https://" value={photoUrl} onChange={(e) => setPhotoUrl(e.target.value)} />}
-        </Field>
+        <PhotoInput value={photoUrl} onChange={setPhotoUrl} label={t("transport.photo")} onBusyChange={setUploading} />
         {action.error && <Alert kind="error">{action.error}</Alert>}
-        <Button type="submit" pending={action.pending}>{pickup ? t("transport.confirmPickup") : t("transport.confirmDelivery")}</Button>
+        <Button type="submit" pending={action.pending} disabled={uploading}>{pickup ? t("transport.confirmPickup") : t("transport.confirmDelivery")}</Button>
       </form>
     </Card>
   );
@@ -152,6 +152,8 @@ export function JobDetailPage() {
                   job.farmer ? [t("transport.farmer"), <a key="f" href={`tel:${job.farmer.phone}`}>{job.farmer.fullName} · {job.farmer.phone}</a>] : null,
                 ]} />
                 {job.requiresCovered && <p className="small">{t("transport.needsCover")}</p>}
+                {job.pickupPhotoUrl && <><p className="small">{t("transport.pickupPhoto")}</p><Photo url={job.pickupPhotoUrl} /></>}
+                {job.deliveryPhotoUrl && <><p className="small">{t("transport.deliveryPhoto")}</p><Photo url={job.deliveryPhotoUrl} /></>}
               </Card>
               {action.error && <Alert kind="error">{action.error}</Alert>}
               {user!.role === "driver" && job.status === "open" && (

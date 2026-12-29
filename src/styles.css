@@ -201,6 +201,9 @@ input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible
 .success-text { color: var(--green-700); font-weight: 600; }
 .error-text { color: var(--danger); font-weight: 600; }
 
+.photo, .photo-preview { display: block; max-width: 100%; max-height: 320px; border-radius: 10px; object-fit: cover; }
+.photo-link { display: inline-block; }
+
 @media (min-width: 720px) {
   .content { padding-bottom: 2rem; }
   .bottombar { display: none; }

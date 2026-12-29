@@ -116,6 +116,7 @@ interface DriverProfile {
   homeDistrict: string;
   verificationStatus: VerificationStatus;
   verificationNote: string | null;
+  noShows90Days?: number;
   createdAt: string;
 }
 
@@ -145,6 +146,10 @@ export function DriverReviewPage() {
             [t("field.district"), driver.homeDistrict],
           ]} />
           {driver.verificationNote && <p className="muted small">{driver.verificationNote}</p>}
+          {!!driver.noShows90Days && (
+            <Alert kind={driver.noShows90Days >= 3 ? "warning" : "info"}>{t("admin.noShows", { count: driver.noShows90Days })}</Alert>
+          )}
+          <Link className="small" to={`/people/${driver.userId}`}>{t("trust.recordTitle")}</Link>
         </>
       )}
     />
@@ -341,25 +346,26 @@ function AddHub({ onDone }: { onDone: () => void }) {
 function HubCard({ hub, onChange }: { hub: Hub; onChange: () => void }) {
   const { t } = useI18n();
   const action = useAction();
-  async function close() {
-    const result = await action.run(() => api(`/api/hubs/${hub.id}`, { method: "PATCH", body: { isActive: false } }));
+  async function toggle() {
+    const result = await action.run(() => api(`/api/hubs/${hub.id}`, { method: "PATCH", body: { isActive: !hub.isActive } }));
     if (result) onChange();
   }
   return (
-    <Card title={hub.name}>
+    <Card title={<>{hub.name}{!hub.isActive && <> <span className="badge badge-cancelled">{t("admin.hubClosed")}</span></>}</>}>
       <p className="small">{[hub.address, hub.sector, hub.district].filter(Boolean).join(", ")}</p>
       {action.error && <Alert kind="error">{action.error}</Alert>}
-      <Button variant="ghost" onClick={close} pending={action.pending}>{t("admin.closeHub")}</Button>
+      <Button variant={hub.isActive ? "ghost" : "secondary"} onClick={toggle} pending={action.pending}>
+        {t(hub.isActive ? "admin.closeHub" : "admin.reopenHub")}
+      </Button>
     </Card>
   );
 }
 
 export function HubsPage() {
   const { t } = useI18n();
-  const state = useApi<{ items: Hub[] }>("/api/hubs");
+  const state = useApi<{ items: Hub[] }>("/api/hubs", { includeClosed: true });
   return (
     <Page title={t("admin.hubs")} back="/admin">
-      <p className="muted small">{t("admin.hubsNote")}</p>
       <DataView state={state}>
         {(data) => data.items.length === 0 ? <Empty>{t("admin.noHubs")}</Empty> : (
           <div className="stack">{data.items.map((hub) => <HubCard key={hub.id} hub={hub} onChange={state.reload} />)}</div>
