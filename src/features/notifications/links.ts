@@ -14,5 +14,6 @@ export function notificationLink(data: NotificationData, role: Role): string | n
   if (data.counterfeitReportId) return role === "farmer" || role === "customer" ? "/verify/reports/mine" : "/verify/reports";
   if (data.plantingId) return "/advice/plantings";
   if (data.listingId) return `/market/listings/${data.listingId}`;
+  if (data.priceAlertId) return "/market/prices";
   return null;
 }

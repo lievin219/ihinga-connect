@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { api } from "../../api/client";
 import { useAuth } from "../../auth/AuthContext";
 import { DistrictSelect } from "../../components/DistrictSelect";
@@ -82,13 +83,13 @@ function RecordPriceForm({ onSaved }: { onSaved: () => void }) {
 
 export function PricesPage() {
   const { t, language } = useI18n();
-  const { hasRole } = useAuth();
+  const { hasRole, user } = useAuth();
   const [draft, setDraft] = useState({ crop: "", district: "" });
   const [filters, setFilters] = useState(draft);
   const state = useApi<Prices>("/api/market/prices", filters);
 
   return (
-    <Page title={t("market.pricesTitle")}>
+    <Page title={t("market.pricesTitle")} actions={user && <Link className="button button-secondary" to="/market/alerts">{t("alerts.link")}</Link>}>
       <form className="filters" role="search" onSubmit={(e) => { e.preventDefault(); setFilters(draft); }}>
         <Field label={t("market.field.crop")}>
           {(id) => <input id={id} type="search" value={draft.crop} onChange={(e) => setDraft({ ...draft, crop: e.target.value })} />}
