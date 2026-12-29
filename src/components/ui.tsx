@@ -1,24 +1,39 @@
 import { useId, type ButtonHTMLAttributes, type ReactNode } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useI18n } from "../i18n";
 import { errorMessage, type ApiState } from "../hooks/useApi";
 import { ApiError } from "../api/client";
 
-export function Page({ title, back, actions, children }: {
+/**
+ * Back navigation shown on every page except Home. With a path it goes there; otherwise it returns to the
+ * previous page in the app, or to Home when the page was opened directly (a shared link, a refresh in a new tab).
+ */
+export function BackLink({ to }: { to?: string }) {
+  const { t } = useI18n();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const label = <><span aria-hidden="true">←</span> {t("action.back")}</>;
+  if (to) return <Link to={to} className="back-link">{label}</Link>;
+  // React Router gives the first entry of a browsing session the key "default": there is no in-app page behind it.
+  const hasHistory = location.key !== "default";
+  return (
+    <button type="button" className="link-button back-link" onClick={() => (hasHistory ? navigate(-1) : navigate("/"))}>
+      {label}
+    </button>
+  );
+}
+
+export function Page({ title, back = true, actions, children }: {
   title: string;
-  back?: string | true;
+  /** A parent path to go back to, true (default) for the previous page, or false to hide the back link. */
+  back?: string | boolean;
   actions?: ReactNode;
   children: ReactNode;
 }) {
-  const { t } = useI18n();
-  const navigate = useNavigate();
   return (
     <section className="page">
       <header className="page-header">
-        {back === true && (
-          <button type="button" className="link-button" onClick={() => navigate(-1)}>← {t("action.back")}</button>
-        )}
-        {typeof back === "string" && <Link to={back} className="back-link">← {t("action.back")}</Link>}
+        {back !== false && <BackLink to={typeof back === "string" ? back : undefined} />}
         <div className="page-title-row">
           <h1>{title}</h1>
           {actions && <div className="page-actions">{actions}</div>}
