@@ -31,6 +31,7 @@ import {
 import { ArticlePage, ArticlesPage, AskPage, ManageAdvicePage, PlantingsPage, QuestionPage, QuestionsPage } from "./features/advice";
 import { CooperativePage, CooperativesPage } from "./features/cooperatives/CooperativePages";
 import { FarmPage } from "./features/farm/FarmPage";
+import { ConversationPage, InboxPage } from "./features/inbox";
 import {
   AdminActionsPage, AdminOverviewPage, AdminPaymentsPage, AdminUsersPage, DisputeReviewPage, DriverReviewPage, HubsPage,
   SellerReviewPage, StatsPage,
@@ -92,6 +93,8 @@ export function App() {
         <Route path="/admin/hubs" element={<RequireAuth roles={["admin"]}><HubsPage /></RequireAuth>} />
         <Route path="/admin/actions" element={<RequireAuth roles={["admin"]}><AdminActionsPage /></RequireAuth>} />
         <Route path="/stats" element={<RequireAuth roles={["admin", "government"]}><StatsPage /></RequireAuth>} />
+        <Route path="/inbox" element={<RequireAuth roles={["farmer", "customer", "admin"]}><InboxPage /></RequireAuth>} />
+        <Route path="/inbox/:inquiryId" element={<RequireAuth><ConversationPage /></RequireAuth>} />
         <Route path="/farm" element={<RequireAuth roles={["farmer"]}><FarmPage /></RequireAuth>} />
         <Route path="/advice" element={<ArticlesPage />} />
         <Route path="/advice/articles/:articleId" element={<ArticlePage />} />

@@ -46,8 +46,8 @@ The backend's `APP_BASE_URL` must point to this app. Email links for verificatio
 ## Pages by role
 
 - **Everyone:** harvest market (`/market`), market prices, input prices (`/inputs`), product code check (`/verify`), farming advice (`/advice`).
-- **Farmers:** listings, group orders and payouts, input group orders, fields and SMS tips, questions to agronomists, cooperatives, farm record by season (`/farm`).
-- **Buyers:** group orders with mobile money payment, produce requests, ratings and disputes.
+- **Farmers:** listings, buyers' questions (`/inbox`), group orders and payouts, input group orders, fields and SMS tips, questions to agronomists, cooperatives, farm record by season (`/farm`).
+- **Buyers:** group orders with mobile money payment, questions to farmers about a listing (`/inbox`), produce requests, ratings and disputes. The farmer's phone number appears only after the buyer has paid for an order with that farmer.
 - **Drivers:** driver profile and checks, transport jobs with pickup and delivery codes.
 - **Input sellers:** shop profile, offers, group orders to prepare and hand over.
 - **Agronomists:** question queue, advice articles and SMS tips.
@@ -56,6 +56,6 @@ The backend's `APP_BASE_URL` must point to this app. Email links for verificatio
 
 ## Notes
 
-- **Sign-in length:** access tokens from the API last 15 minutes and there is no refresh token yet, so users are asked to sign in again when a token expires.
+- **Staying signed in:** access tokens last 15 minutes. The app renews them with the 30-day refresh token before they expire or after a `401`, one renewal at a time, and open tabs share the result. Signing out ends the refresh token on the server. The session is saved in `localStorage`, so it is lost if the browser data is cleared.
 - **Kinyarwanda:** the texts are first drafts and need review by a Kinyarwanda content specialist.
 - **Basic phones:** farmers without a smartphone use the backend's USSD and SMS channels; this app does not replace them.
