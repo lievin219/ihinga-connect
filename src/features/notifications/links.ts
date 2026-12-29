@@ -6,6 +6,9 @@ export type NotificationData = Record<string, string | undefined> | null;
 export function notificationLink(data: NotificationData, role: Role): string | null {
   if (!data) return null;
   if (data.transportJobId && role === "driver") return `/transport/jobs/${data.transportJobId}`;
+  // Drivers cannot open order pages: new and urgent loads lead to the job list.
+  if (data.groupOrderId && role === "driver") return "/transport/jobs";
+  if (data.driverUserId) return role === "admin" ? "/admin/drivers" : `/people/${data.driverUserId}`;
   if (data.inquiryId) return `/inbox/${data.inquiryId}`;
   if (data.disputeId) return `/disputes/${data.disputeId}`;
   if (data.groupOrderId) return `/orders/${data.groupOrderId}`;

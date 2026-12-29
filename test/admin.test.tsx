@@ -161,3 +161,23 @@ describe("admin dashboard", () => {
     expect(screen.getByRole("cell", { name: "Genuine product" })).toBeInTheDocument();
   });
 });
+
+describe("driver reliability", () => {
+  test("admins see missed pickups when checking drivers", async () => {
+    signIn("admin");
+    mockApi({
+      "GET /api/transport/drivers": {
+        items: [{
+          userId: "d1", fullName: "Eric Driver", phone: "+250788000111", nationalId: "1", licenseNumber: "RW-1", licenseExpiresOn: "2028-01-01",
+          insurancePolicyNumber: "I", insuranceExpiresOn: "2028-01-01", transportPermitNumber: null, vehiclePlate: "RAB 1", vehicleType: "van",
+          capacityKg: "800", isCovered: true, isRefrigerated: false, homeDistrict: "Musanze", verificationStatus: "approved", verificationNote: null,
+          noShows90Days: 3, createdAt: "2026-12-01T00:00:00Z",
+        }],
+      },
+    });
+    renderWithProviders(<App />, { path: "/admin/drivers" });
+    await userEvent.selectOptions(await screen.findByLabelText("Status"), "approved");
+    expect(await screen.findByText("3 missed or dropped pickups in the last 90 days")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Trust record" })).toHaveAttribute("href", "/people/d1");
+  });
+});
