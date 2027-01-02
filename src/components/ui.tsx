@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useI18n } from "../i18n";
 import { errorMessage, type ApiState } from "../hooks/useApi";
 import { ApiError } from "../api/client";
+import { Icon } from "./Icon";
 
 /**
  * Back navigation shown on every page except Home. With a path it goes there; otherwise it returns to the
@@ -12,7 +13,7 @@ export function BackLink({ to }: { to?: string }) {
   const { t } = useI18n();
   const navigate = useNavigate();
   const location = useLocation();
-  const label = <><span aria-hidden="true">←</span> {t("action.back")}</>;
+  const label = <><Icon name="arrowLeft" size={18} />{t("action.back")}</>;
   if (to) return <Link to={to} className="back-link">{label}</Link>;
   // React Router gives the first entry of a browsing session the key "default": there is no in-app page behind it.
   const hasHistory = location.key !== "default";
@@ -85,7 +86,13 @@ export function Field({ label, hint, error, children }: {
 }
 
 export function Alert({ kind = "info", children }: { kind?: "info" | "success" | "error" | "warning"; children: ReactNode }) {
-  return <div className={`alert alert-${kind}`} role={kind === "error" ? "alert" : "status"}>{children}</div>;
+  const icon = ({ info: "info", success: "success", error: "error", warning: "alert" } as const)[kind];
+  return (
+    <div className={`alert alert-${kind}`} role={kind === "error" ? "alert" : "status"}>
+      <Icon name={icon} />
+      <div className="alert-body">{children}</div>
+    </div>
+  );
 }
 
 export function Loading() {
