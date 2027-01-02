@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../../auth/AuthContext";
 import { useI18n } from "../../i18n";
+import { Icon } from "../../components/Icon";
 import { useUnreadCount } from "./unread";
 import "./messages";
 
@@ -11,7 +12,7 @@ export function NotificationBell() {
   if (!user) return null;
   return (
     <Link to="/notifications" aria-label={t("notifications.bell", { count })}>
-      <span aria-hidden="true">🔔</span>
+      <Icon name="bell" size={22} />
       {count > 0 && <span className="notification-dot">{count > 99 ? "99+" : count}</span>}
     </Link>
   );
