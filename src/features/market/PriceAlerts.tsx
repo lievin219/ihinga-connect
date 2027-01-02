@@ -79,7 +79,7 @@ function NewAlert({ onDone }: { onDone: () => void }) {
     const result = await action.run(() => api("/api/market/alerts", {
       method: "POST",
       body: { cropName: form.cropName.trim(), district: form.district || null, direction: form.direction, targetPricePerKgRwf: form.target },
-    }));
+    }), { success: t("feedback.saved") });
     if (result) {
       setForm({ ...empty, district: form.district, direction: form.direction });
       onDone();
@@ -119,11 +119,11 @@ function AlertCard({ alert, onChange }: { alert: PriceAlert; onChange: () => voi
   const price = formatRwf(alert.targetPricePerKgRwf, language);
 
   async function toggle() {
-    const result = await action.run(() => api(`/api/market/alerts/${alert.id}`, { method: "PATCH", body: { isActive: !alert.isActive } }));
+    const result = await action.run(() => api(`/api/market/alerts/${alert.id}`, { method: "PATCH", body: { isActive: !alert.isActive } }), { success: t("feedback.saved") });
     if (result) onChange();
   }
   async function remove() {
-    const done = await action.run(() => api(`/api/market/alerts/${alert.id}`, { method: "DELETE" }).then(() => true));
+    const done = await action.run(() => api(`/api/market/alerts/${alert.id}`, { method: "DELETE" }).then(() => true), { success: t("feedback.deleted") });
     if (done) onChange();
   }
 

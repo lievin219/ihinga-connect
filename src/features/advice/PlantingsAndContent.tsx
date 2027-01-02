@@ -17,7 +17,7 @@ function HarvestForm({ planting, onDone }: { planting: Planting; onDone: () => v
     event.preventDefault();
     const result = await action.run(() => api(`/api/advice/plantings/${planting.id}`, {
       method: "PATCH", body: { status: "harvested", harvestedOn: date, harvestQuantityKg: kg },
-    }));
+    }), { success: t("feedback.saved") });
     if (result) onDone();
   }
   return (
@@ -42,7 +42,7 @@ function PlantingCard({ planting, onChange }: { planting: Planting; onChange: ()
   const action = useAction();
 
   async function fail() {
-    const result = await action.run(() => api(`/api/advice/plantings/${planting.id}`, { method: "PATCH", body: { status: "failed" } }));
+    const result = await action.run(() => api(`/api/advice/plantings/${planting.id}`, { method: "PATCH", body: { status: "failed" } }), { success: t("feedback.saved") });
     if (result) onChange();
   }
 
@@ -293,7 +293,7 @@ function Tips() {
   }
 
   async function toggle(tip: Tip) {
-    const done = await action.run(() => api(`/api/advice/tips/${tip.id}`, { method: "PATCH", body: { isActive: !tip.isActive } }).then(() => true));
+    const done = await action.run(() => api(`/api/advice/tips/${tip.id}`, { method: "PATCH", body: { isActive: !tip.isActive } }).then(() => true), { success: t("feedback.saved") });
     if (done) state.reload();
   }
 

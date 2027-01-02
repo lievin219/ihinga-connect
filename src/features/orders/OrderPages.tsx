@@ -102,7 +102,7 @@ export function OrderListingAction({ listing }: { listing: Listing }) {
         hubId,
         closesAt: closesAt ? new Date(`${closesAt}T18:00:00`).toISOString() : undefined,
       },
-    }));
+    }), { success: t("feedback.saved") });
     if (result) navigate(`/orders/${result.order.id}`);
   }
 
@@ -218,7 +218,7 @@ function JoinOrder({ order, onJoined }: { order: GroupOrder; onJoined: () => voi
 
   async function join(event: FormEvent) {
     event.preventDefault();
-    const result = await action.run(() => api(`/api/group-orders/${order.id}/join`, { method: "POST", body: { quantity } }));
+    const result = await action.run(() => api(`/api/group-orders/${order.id}/join`, { method: "POST", body: { quantity } }), { success: t("feedback.joined") });
     if (result) onJoined();
   }
 
@@ -248,7 +248,7 @@ export function OrderDetailPage() {
   const action = useAction();
 
   async function post(path: string, body?: unknown) {
-    const result = await action.run(() => api(`/api/group-orders/${orderId}/${path}`, { method: "POST", body }));
+    const result = await action.run(() => api(`/api/group-orders/${orderId}/${path}`, { method: "POST", body }), { success: t("feedback.saved") });
     if (result) state.reload();
   }
 

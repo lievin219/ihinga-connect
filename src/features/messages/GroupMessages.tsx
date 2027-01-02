@@ -49,7 +49,7 @@ export function GroupMessages({ context, id }: { context: MessageContext; id: st
 
   async function send(event: FormEvent) {
     event.preventDefault();
-    const result = await action.run(() => api(path, { method: "POST", body: { body: body.trim() } }));
+    const result = await action.run(() => api(path, { method: "POST", body: { body: body.trim() } }), { success: t("feedback.sent") });
     if (result) {
       setBody("");
       reload();

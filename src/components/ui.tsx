@@ -63,7 +63,7 @@ export function Button({ variant = "primary", pending, children, ...props }: But
   const { t } = useI18n();
   return (
     <button type="button" {...props} className={`button button-${variant} ${props.className ?? ""}`} disabled={props.disabled || pending}>
-      {pending ? t("state.saving") : children}
+      {pending ? <><span className="spinner" aria-hidden="true" />{t("state.saving")}</> : children}
     </button>
   );
 }
@@ -97,12 +97,28 @@ export function Alert({ kind = "info", children }: { kind?: "info" | "success" |
 
 export function Loading() {
   const { t } = useI18n();
-  return <p className="muted loading" aria-live="polite">{t("state.loading")}</p>;
+  return (
+    <div className="loading" aria-live="polite" aria-busy="true">
+      <span className="sr-only">{t("state.loading")}</span>
+      {[0, 1, 2].map((index) => (
+        <div key={index} className="skeleton-card" aria-hidden="true">
+          <span className="skeleton skeleton-title" />
+          <span className="skeleton skeleton-line" />
+          <span className="skeleton skeleton-line short" />
+        </div>
+      ))}
+    </div>
+  );
 }
 
 export function Empty({ children }: { children?: ReactNode }) {
   const { t } = useI18n();
-  return <p className="empty">{children ?? t("state.empty")}</p>;
+  return (
+    <div className="empty">
+      <span className="empty-icon"><Icon name="inbox" size={28} /></span>
+      <p>{children ?? t("state.empty")}</p>
+    </div>
+  );
 }
 
 export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
@@ -113,7 +129,7 @@ export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () =>
   return (
     <Alert kind="error">
       {errorMessage(error, t)}{" "}
-      {onRetry && <button type="button" className="link-button" onClick={onRetry}>{t("action.retry")}</button>}
+      {onRetry && <div className="alert-actions"><button type="button" className="button button-secondary button-small" onClick={onRetry}>{t("action.retry")}</button></div>}
     </Alert>
   );
 }

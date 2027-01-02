@@ -212,7 +212,7 @@ function AnswerForm({ questionId, onDone }: { questionId: string; onDone: () => 
   const action = useAction();
   async function submit(event: FormEvent) {
     event.preventDefault();
-    const result = await action.run(() => api(`/api/advice/questions/${questionId}/answers`, { method: "POST", body: { body: body.trim() } }));
+    const result = await action.run(() => api(`/api/advice/questions/${questionId}/answers`, { method: "POST", body: { body: body.trim() } }), { success: t("feedback.sent") });
     if (result) {
       setBody("");
       onDone();

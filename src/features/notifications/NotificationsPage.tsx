@@ -42,7 +42,7 @@ export function NotificationsPage() {
   }
 
   async function markAll() {
-    const done = await action.run(() => api("/api/notifications/read-all", { method: "POST" }).then(() => true));
+    const done = await action.run(() => api("/api/notifications/read-all", { method: "POST" }).then(() => true), { success: t("feedback.done") });
     if (done && state.data) {
       state.setData({ items: state.data.items.map((item) => ({ ...item, read: true })), unreadCount: 0 });
       refreshUnreadCount();

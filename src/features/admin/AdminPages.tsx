@@ -125,7 +125,7 @@ function UserCard({ user, onChange }: { user: AdminUser; onChange: () => void })
 
   async function save(event: FormEvent) {
     event.preventDefault();
-    const result = await action.run(async () => { await api(`/api/admin/users/${user.id}`, { method: "PATCH", body: { isActive: !user.isActive, reason: reason.trim() || undefined } }); return true; });
+    const result = await action.run(async () => { await api(`/api/admin/users/${user.id}`, { method: "PATCH", body: { isActive: !user.isActive, reason: reason.trim() || undefined } }); return true; }, { success: t("feedback.saved") });
     if (result) {
       setOpen(false);
       setReason("");
@@ -296,7 +296,7 @@ function PaymentRow({ item, payout, onChange }: { item: AdminPayment; payout: bo
   const action = useAction();
   const link = referenceLink(item);
   async function retry() {
-    const result = await action.run(() => api(`/api/payments/payouts/${item.id}/retry`, { method: "POST" }));
+    const result = await action.run(() => api(`/api/payments/payouts/${item.id}/retry`, { method: "POST" }), { success: t("feedback.done") });
     if (result) onChange();
   }
   return (
@@ -364,7 +364,7 @@ function RestoreListing({ listingId, onDone }: { listingId: string; onDone: () =
   const { t } = useI18n();
   const action = useAction();
   async function restore() {
-    const result = await action.run(async () => { await api(`/api/admin/listings/${listingId}`, { method: "PATCH", body: { isAvailable: true } }); return true; });
+    const result = await action.run(async () => { await api(`/api/admin/listings/${listingId}`, { method: "PATCH", body: { isAvailable: true } }); return true; }, { success: t("feedback.saved") });
     if (result) onDone();
   }
   return (

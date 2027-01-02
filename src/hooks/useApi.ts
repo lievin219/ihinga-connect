@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api, ApiError, buildPath, loadSession, OfflineError, type Query } from "../api/client";
 import { useI18n, type Translate } from "../i18n";
+import { useToast } from "../components/Toast";
 
 const CACHE_PREFIX = "ihinga.cache.";
 const MAX_CACHE_ENTRIES = 60;
@@ -109,23 +110,31 @@ export function useApi<T>(path: string | null, query?: Query): ApiState<T> {
 }
 
 /** Runs a change (POST, PATCH...) and keeps its pending state and translated error. */
+export interface ActionOptions {
+  /** Confirmation shown as a toast when the action succeeds. */
+  success?: string;
+}
+
 export function useAction() {
   const { t } = useI18n();
+  const toast = useToast();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const run = useCallback(async <R,>(action: () => Promise<R>): Promise<R | undefined> => {
+  const run = useCallback(async <R,>(action: () => Promise<R>, options: ActionOptions = {}): Promise<R | undefined> => {
     setPending(true);
     setError(null);
     try {
-      return await action();
+      const result = await action();
+      if (options.success) toast(options.success, "success");
+      return result;
     } catch (caught) {
       setError(errorMessage(caught, t));
       return undefined;
     } finally {
       setPending(false);
     }
-  }, [t]);
+  }, [t, toast]);
 
   return { run, pending, error, setError };
 }

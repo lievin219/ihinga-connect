@@ -124,13 +124,13 @@ export function JobDetailPage() {
   const [message, setMessage] = useState<string | null>(null);
 
   async function accept() {
-    const result = await action.run(() => api<{ job: TransportJob }>(`/api/transport/jobs/${jobId}/accept`, { method: "POST" }));
+    const result = await action.run(() => api<{ job: TransportJob }>(`/api/transport/jobs/${jobId}/accept`, { method: "POST" }), { success: t("feedback.done") });
     if (result) state.setData(result);
   }
 
   async function release() {
     if (!window.confirm(t("transport.releaseConfirm"))) return;
-    const done = await action.run(() => api(`/api/transport/jobs/${jobId}/release`, { method: "POST" }).then(() => true));
+    const done = await action.run(() => api(`/api/transport/jobs/${jobId}/release`, { method: "POST" }).then(() => true), { success: t("feedback.done") });
     if (done) state.reload();
   }
 

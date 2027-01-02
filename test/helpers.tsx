@@ -17,7 +17,7 @@ type Handler = (call: MockCall) => { status?: number; body?: unknown } | unknown
 
 /**
  * Replaces fetch with a router: keys are "METHOD /path" (query string ignored).
- * A handler returns a body, or { status, body } to control the status.
+ * A handler returns a body, or { status, body } to control the status, or a promise of either.
  */
 export function mockApi(routes: Record<string, Handler | object>) {
   const calls: MockCall[] = [];
@@ -37,7 +37,8 @@ export function mockApi(routes: Record<string, Handler | object>) {
         status: 404, headers: { "Content-Type": "application/json" },
       });
     }
-    const result = typeof route === "function" ? (route as Handler)(call) : route;
+    // A handler may return a promise to hold the response back (to test loading and saving states).
+    const result = await (typeof route === "function" ? (route as Handler)(call) : route);
     const wrapped = result && typeof result === "object" && "status" in result && "body" in result
       ? result as { status: number; body: unknown }
       : { status: 200, body: result };

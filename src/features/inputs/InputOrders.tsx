@@ -59,7 +59,7 @@ function JoinInputOrder({ order, onDone }: { order: InputOrder; onDone: () => vo
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    const result = await action.run(() => api(`/api/inputs/group-orders/${order.id}/join`, { method: "POST", body: { quantity } }));
+    const result = await action.run(() => api(`/api/inputs/group-orders/${order.id}/join`, { method: "POST", body: { quantity } }), { success: t("feedback.joined") });
     if (result) onDone();
   }
 
@@ -87,7 +87,7 @@ export function InputOrderDetailPage() {
   const action = useAction();
 
   async function post(path: string, body?: unknown) {
-    const result = await action.run(() => api(`/api/inputs/group-orders/${orderId}/${path}`, { method: "POST", body }));
+    const result = await action.run(() => api(`/api/inputs/group-orders/${orderId}/${path}`, { method: "POST", body }), { success: t("feedback.saved") });
     if (result) state.reload();
   }
 

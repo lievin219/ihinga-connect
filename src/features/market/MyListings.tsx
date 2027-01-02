@@ -20,7 +20,7 @@ export function MyListingsPage() {
   async function toggle(listing: Listing) {
     const result = await action.run(() => api<{ listing: Listing }>(`/api/crops/${listing.id}`, {
       method: "PATCH", body: { isAvailable: !listing.isAvailable },
-    }));
+    }), { success: t("feedback.saved") });
     if (result && state.data) {
       state.setData({ items: state.data.items.map((item) => (item.id === listing.id ? result.listing : item)) });
     }
@@ -28,7 +28,7 @@ export function MyListingsPage() {
 
   async function remove(listing: Listing) {
     if (!window.confirm(t("market.deleteConfirm"))) return;
-    const done = await action.run(() => api(`/api/crops/${listing.id}`, { method: "DELETE" }).then(() => true));
+    const done = await action.run(() => api(`/api/crops/${listing.id}`, { method: "DELETE" }).then(() => true), { success: t("feedback.deleted") });
     if (done && state.data) state.setData({ items: state.data.items.filter((item) => item.id !== listing.id) });
   }
 
@@ -127,7 +127,7 @@ function ListingForm({ listing }: { listing?: Listing }) {
     };
     const result = await action.run(() => api<{ listing: Listing }>(editing ? `/api/crops/${listing!.id}` : "/api/crops", {
       method: editing ? "PATCH" : "POST", body,
-    }));
+    }), { success: t("feedback.saved") });
     if (result) navigate("/market/mine");
   }
 
