@@ -11,14 +11,47 @@ Built with React, TypeScript and Vite. It is designed for low-cost Android phone
 
 ## Requirements
 
-- Node.js 20 or newer and npm
-- The Ihinga backend running locally (by default on `http://localhost:3000`)
+- Node.js 20.19 or newer, and npm
+- The [Ihinga backend](https://github.com/lievin219/Ihinga-connect-Backend) with its PostgreSQL database
 
-## Local setup
+## Run it locally
 
-1. Install dependencies with `npm install`.
-2. Copy `.env.example` to `.env` if you need to change the defaults.
-3. Start the backend, then run `npm run dev` and open `http://localhost:5173`.
+The app and the API run in two terminals.
+
+**Terminal 1: the API** (first time: `npm install`, set up `.env`, then `npm run db:migrate`)
+
+```sh
+cd ../backend
+npm run dev        # API on http://localhost:3000, restarts when you change code
+```
+
+**Terminal 2: the app**
+
+```sh
+npm install        # first time only
+npm start          # same as npm run dev
+```
+
+Open the address Vite prints, normally **http://localhost:5173**. If that port is taken by another project, Vite picks the next free one (5174, ...) and prints it.
+
+When the app starts it checks the API and prints either `✓ Ihinga API reachable` or how to start it. While the API is down, requests get a clear "The Ihinga API is not running" message instead of a bare error.
+
+**Test on your phone:** run `npm run dev:phone`, connect the phone to the same Wi-Fi and open the `Network:` address Vite prints.
+
+**Registering locally without email:** set `EMAIL_TRANSPORT=log` in the backend's `.env`. Verification links are then printed in the API terminal instead of being emailed.
+
+### Troubleshooting
+
+- **"Found another Vite dev process for this project"**: a dev server is already running for this folder, in another terminal or in the background. Use that one, or stop it (Ctrl+C in its terminal) and start again.
+- **Requests fail with 503**: the API is not running, or runs on another address. Start the backend, or set `VITE_DEV_API_TARGET` in `.env`.
+- **Signed out right away**: the API restarted with a different `JWT_SECRET`, or the browser has a session from another database. Sign in again.
+
+### Configuration
+
+Copy `.env.example` to `.env` only to change the defaults:
+
+- `VITE_DEV_API_TARGET`: where the dev server sends `/api` and `/uploads` (default `http://localhost:3000`).
+- `VITE_API_URL`: the API's base URL for a deployed build. Leave empty to call `/api` on the same origin.
 
 During development the Vite server proxies `/api` and `/uploads` to the backend, so no CORS setup is needed. For a deployed build, either serve the app from the same origin as the API, or set `VITE_API_URL` to the API's base URL and add the app's origin to the backend's `CORS_ORIGINS`.
 
@@ -26,11 +59,16 @@ The backend's `APP_BASE_URL` must point to this app. Email links for verificatio
 
 ## Scripts
 
-- `npm run dev`: development server.
-- `npm run build`: type-check and build into `dist/`.
-- `npm run preview`: serve the built app.
-- `npm test`: run the tests (Vitest and Testing Library; the API is mocked).
-- `npm run typecheck`: type-check only.
+| Command | What it does |
+|---|---|
+| `npm start` / `npm run dev` | Development server with live reload |
+| `npm run dev:phone` | Development server reachable from other devices on your Wi-Fi |
+| `npm run build` | Type-check and build into `dist/` |
+| `npm run preview` | Serve the built app on http://localhost:4173 (uses the same API proxy) |
+| `npm test` | Run the tests once (Vitest and Testing Library; the API is mocked) |
+| `npm run test:watch` | Re-run tests as you change code |
+| `npm run typecheck` | Type-check only |
+| `npm run check` | Type-check, test and build: run before opening a pull request |
 
 ## Structure
 
