@@ -240,11 +240,12 @@ function NewRequestForm({ onSaved }: { onSaved: () => void }) {
 }
 
 function MyRequests() {
+  const { t } = useI18n();
   const state = useApi<{ items: ProduceRequest[] }>("/api/market/requests/mine");
   const action = useAction();
 
   async function close(request: ProduceRequest) {
-    const done = await action.run(() => api(`/api/market/requests/${request.id}`, { method: "DELETE" }).then(() => true));
+    const done = await action.run(() => api(`/api/market/requests/${request.id}`, { method: "DELETE" }).then(() => true), { success: t("feedback.deleted") });
     if (done) state.reload();
   }
 

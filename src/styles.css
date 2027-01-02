@@ -345,7 +345,6 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 .badge-unknown, .badge-removed { background: var(--danger-bg); color: var(--danger); }
 .success-text { color: var(--green-700); font-weight: 650; }
 .error-text { color: var(--danger); font-weight: 650; }
-.loading { display: flex; align-items: center; gap: 0.6rem; }
 .empty { color: var(--muted); text-align: center; padding: 1.75rem 0.75rem; }
 
 .tabs { display: flex; gap: 0.25rem; overflow-x: auto; padding: 0.25rem; background: #ecede5; border-radius: 12px; scrollbar-width: none; }
@@ -427,3 +426,62 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 /* On the dark hero the main call to action is light, so it stands out. */
 .hero .button-primary { background: #fff; color: var(--green-800); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
 .hero .button-primary:hover { background: var(--gold-100); color: var(--green-900); }
+
+/* ---------- Action feedback ---------- */
+.button-small { min-height: 38px; padding: 0.35rem 0.85rem; font-size: 0.9rem; border-radius: 10px; }
+.alert-actions { margin-top: 0.6rem; }
+.spinner {
+  width: 1em; height: 1em; border-radius: 50%; flex-shrink: 0;
+  border: 2px solid currentColor; border-right-color: transparent; animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Toasts sit above the phone bottom bar, and at the top right on larger screens. */
+.toasts {
+  position: fixed; left: 0.75rem; right: 0.75rem; bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 60;
+  display: flex; flex-direction: column; gap: 0.5rem; align-items: center; pointer-events: none;
+}
+.toast {
+  pointer-events: auto; width: 100%; max-width: 440px; display: flex; align-items: flex-start; gap: 0.65rem;
+  padding: 0.75rem 0.6rem 0.75rem 0.9rem; border-radius: 14px; background: var(--green-950); color: #fff;
+  box-shadow: var(--shadow-lg); animation: toast-in 0.2s ease-out; font-weight: 550; line-height: 1.4;
+}
+.toast p { flex: 1; margin: 0.05rem 0 0; }
+.toast > .icon { margin-top: 0.05rem; }
+.toast-success > .icon { color: #7fd69a; }
+.toast-error { background: #7a1610; }
+.toast-error > .icon { color: #ffb4ab; }
+.toast-info > .icon { color: #a9c9f5; }
+.toast-close {
+  flex-shrink: 0; width: 32px; height: 32px; margin: -0.25rem 0; display: grid; place-items: center;
+  border: 0; border-radius: 8px; background: transparent; color: rgba(255, 255, 255, 0.75); cursor: pointer;
+}
+.toast-close:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+
+/* Loading placeholders in the shape of the cards that are coming. */
+.loading { display: flex; flex-direction: column; gap: 0.75rem; }
+.skeleton-card {
+  display: flex; flex-direction: column; gap: 0.6rem; padding: 1rem 1.1rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.skeleton {
+  display: block; height: 0.8rem; border-radius: 6px;
+  background: linear-gradient(90deg, #ecede6 25%, #f6f7f1 50%, #ecede6 75%); background-size: 200% 100%;
+  animation: shimmer 1.3s ease-in-out infinite;
+}
+.skeleton-title { height: 1.1rem; width: 45%; }
+.skeleton-line { width: 85%; }
+.skeleton-line.short { width: 60%; }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+.empty {
+  display: flex; flex-direction: column; align-items: center; gap: 0.6rem; padding: 2rem 1rem;
+  background: var(--surface); border: 1px dashed var(--border-strong); border-radius: var(--radius);
+}
+.empty p { margin: 0; max-width: 36ch; }
+.empty-icon { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--green-50); color: var(--green-600); }
+
+@media (min-width: 720px) {
+  .toasts { left: auto; right: 1.25rem; bottom: auto; top: calc(var(--topbar-h) + 64px); align-items: flex-end; width: 400px; }
+}

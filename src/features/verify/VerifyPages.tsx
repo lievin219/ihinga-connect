@@ -315,7 +315,7 @@ function ReportActions({ report, onSaved }: { report: CounterfeitReport; onSaved
     event.preventDefault();
     const result = await action.run(() => api(`/api/verify/reports/${report.id}`, {
       method: "PATCH", body: { status, note: note.trim() || undefined },
-    }));
+    }), { success: t("feedback.saved") });
     if (result) {
       setNote("");
       onSaved();

@@ -214,7 +214,7 @@ function ReviewForm({ report, onDone }: { report: PestReport; onDone: () => void
     const body = decision === "confirmed"
       ? { decision, advice: advice.trim(), note: note.trim() || undefined }
       : { decision, note: note.trim() || undefined };
-    const saved = await action.run(() => api<{ alert: PestAlert | null }>(`/api/advice/pests/${report.id}/review`, { method: "POST", body }));
+    const saved = await action.run(() => api<{ alert: PestAlert | null }>(`/api/advice/pests/${report.id}/review`, { method: "POST", body }), { success: t("feedback.saved") });
     if (saved) {
       if (saved.alert) setResult(t("pests.confirmed", { count: saved.alert.farmersAlerted }));
       onDone();

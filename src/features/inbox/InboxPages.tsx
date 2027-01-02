@@ -63,7 +63,7 @@ function Reply({ inquiryId, onSent }: { inquiryId: string; onSent: () => void })
   const action = useAction();
   async function send(event: FormEvent) {
     event.preventDefault();
-    const result = await action.run(() => api(`/api/inquiries/${inquiryId}/messages`, { method: "POST", body: { body: body.trim() } }));
+    const result = await action.run(() => api(`/api/inquiries/${inquiryId}/messages`, { method: "POST", body: { body: body.trim() } }), { success: t("feedback.sent") });
     if (result) {
       setBody("");
       onSent();

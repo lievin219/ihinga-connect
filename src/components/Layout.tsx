@@ -5,6 +5,7 @@ import { useI18n } from "../i18n";
 import { isPrimary, visibleItems } from "../nav";
 import { headerExtras } from "./headerExtras";
 import { Icon } from "./Icon";
+import { ToastProvider } from "./Toast";
 
 function useOnline() {
   const [online, setOnline] = useState(navigator.onLine);
@@ -117,7 +118,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
       {!online && <div className="offline-banner" role="status"><Icon name="wifiOff" size={18} />{t("state.offline")}</div>}
 
-      <main className="content" id="main">{children}</main>
+      <main className="content" id="main"><ToastProvider>{children}</ToastProvider></main>
     </div>
   );
 }

@@ -80,7 +80,7 @@ function StartInputOrder({ offer }: { offer: Offer }) {
     const result = await action.run(() => api<{ order: InputOrder }>("/api/inputs/group-orders", {
       method: "POST",
       body: { offerId: offer.id, quantity, closesAt: closesAt ? new Date(`${closesAt}T18:00:00`).toISOString() : undefined },
-    }));
+    }), { success: t("feedback.saved") });
     if (result) navigate(`/inputs/group-orders/${result.order.id}`);
   }
 

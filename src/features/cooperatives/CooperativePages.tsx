@@ -66,7 +66,7 @@ function CreateCooperative() {
         registrationNumber: form.registrationNumber.trim() || undefined,
         description: form.description.trim() || undefined,
       },
-    }));
+    }), { success: t("feedback.saved") });
     if (result) navigate(`/cooperatives/${result.cooperative.id}`);
   }
 
@@ -143,7 +143,7 @@ function Members({ cooperativeId, isManager }: { cooperativeId: string; isManage
   const action = useAction();
 
   async function act(member: Member, body: { action: string; role?: string }) {
-    const done = await action.run(() => api(`/api/cooperatives/${cooperativeId}/members/${member.userId}`, { method: "POST", body }).then(() => true));
+    const done = await action.run(() => api(`/api/cooperatives/${cooperativeId}/members/${member.userId}`, { method: "POST", body }).then(() => true), { success: t("feedback.saved") });
     if (done) state.reload();
   }
 
@@ -358,12 +358,12 @@ export function CooperativePage() {
 
   async function leave() {
     if (!window.confirm(t("coop.leaveConfirm"))) return;
-    const done = await action.run(() => api(`/api/cooperatives/${cooperativeId}/leave`, { method: "POST" }).then(() => true));
+    const done = await action.run(() => api(`/api/cooperatives/${cooperativeId}/leave`, { method: "POST" }).then(() => true), { success: t("feedback.left") });
     if (done) navigate("/cooperatives");
   }
 
   async function verify(isVerified: boolean) {
-    const result = await action.run(() => api(`/api/cooperatives/${cooperativeId}/verify`, { method: "POST", body: { isVerified } }));
+    const result = await action.run(() => api(`/api/cooperatives/${cooperativeId}/verify`, { method: "POST", body: { isVerified } }), { success: t("feedback.saved") });
     if (result) state.reload();
   }
 

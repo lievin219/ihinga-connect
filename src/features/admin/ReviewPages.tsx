@@ -39,7 +39,7 @@ function ReviewForm({ path, status, onDone }: { path: string; status: Verificati
   const decisions: Decision[] = status === "approved" ? ["suspended"] : status === "pending" ? ["approved", "rejected"] : ["approved"];
 
   async function decide(decision: Decision) {
-    const result = await action.run(() => api(path, { method: "POST", body: { decision, note: note.trim() || undefined } }));
+    const result = await action.run(() => api(path, { method: "POST", body: { decision, note: note.trim() || undefined } }), { success: t("feedback.saved") });
     if (result) {
       setNote("");
       onDone();
@@ -223,7 +223,7 @@ function DisputeReview({ dispute, onDone }: { dispute: Dispute; onDone: () => vo
     event?.preventDefault();
     const body: Record<string, unknown> = { status, note: note.trim() || undefined };
     if (status === "resolved" && refund) body.refund = { userId: refundTo, amountRwf: amount };
-    const result = await action.run(() => api(`/api/trust/disputes/${dispute.id}/review`, { method: "POST", body }));
+    const result = await action.run(() => api(`/api/trust/disputes/${dispute.id}/review`, { method: "POST", body }), { success: t("feedback.saved") });
     if (result) onDone();
   }
 
@@ -314,7 +314,7 @@ function AddHub({ onDone }: { onDone: () => void }) {
     const result = await action.run(() => api("/api/hubs", {
       method: "POST",
       body: { name: form.name.trim(), district: form.district, sector: form.sector.trim() || null, address: form.address.trim() || null },
-    }));
+    }), { success: t("feedback.saved") });
     if (result) {
       setForm(empty);
       onDone();
@@ -347,7 +347,7 @@ function HubCard({ hub, onChange }: { hub: Hub; onChange: () => void }) {
   const { t } = useI18n();
   const action = useAction();
   async function toggle() {
-    const result = await action.run(() => api(`/api/hubs/${hub.id}`, { method: "PATCH", body: { isActive: !hub.isActive } }));
+    const result = await action.run(() => api(`/api/hubs/${hub.id}`, { method: "PATCH", body: { isActive: !hub.isActive } }), { success: t("feedback.saved") });
     if (result) onChange();
   }
   return (
